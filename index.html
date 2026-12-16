@@ -213,6 +213,50 @@
   /* شريط النسبة يمتلئ من اليمين إلى اليسار */
   .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px;direction:inherit}
   .bar>i{display:block;height:100%;background:var(--green);width:0%}
+  /* ---------- الرسم البياني لنتائج القسم ----------
+     أعمدة بسيطة بتنسيق CSS داخل الصفحة فقط، دون أي مكتبة خارجية،
+     بألوان الدفتر نفسها: الكحلي والأزرق الفاتح والذهبي.
+     الرسم الأول نسبة المحققين للتملك في كل معيار (نفس نسب بطاقات
+     الملخص، ومعيار التميز بالذهبي)، والثاني توزيع التلاميذ حسب
+     مستويات التملك المحسوبة لكل تلميذ في الجدول المحوصل */
+  .sec-ico.c-chart{background:linear-gradient(140deg,#002060,#00a3dd)}
+  .chart-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  .chart-panel{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px 12px;background:var(--zebra)}
+  .chart-panel h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:1.12rem;color:var(--navy2)}
+  .chart-panel h3 .ico{color:var(--blue)}
+  .chart-cols{display:flex;gap:14px;align-items:stretch}
+  .chart-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}
+  .chart-val{font-family:"Cairo","Tajawal",sans-serif;font-weight:900;font-size:1.08rem;line-height:1.4;min-height:1.4em;color:var(--navy2);unicode-bidi:isolate}
+  .chart-track{position:relative;width:min(72px,82%);height:220px;border-bottom:2.5px solid var(--navy);
+    background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%)}
+  .chart-fill{position:absolute;bottom:0;inset-inline:0;display:block;border-radius:7px 7px 0 0;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .chart-fill.crit{background:linear-gradient(180deg,#00a3dd,#1f497d)}
+  .chart-fill.crit-dist{background:linear-gradient(180deg,#ffd94d,#c9a227)}
+  .chart-fill.fill-max{background:linear-gradient(180deg,#1f497d,#002060)}
+  .chart-fill.fill-min{background:linear-gradient(180deg,#00a3dd,#1f6fb4)}
+  .chart-fill.fill-below{background:linear-gradient(180deg,#ffd94d,#c9a227)}
+  .chart-fill.fill-none{background:linear-gradient(180deg,#d7eaf9,#a9cdf2)}
+  .chart-fill.fill-absent{background:linear-gradient(180deg,#b6c4d4,#7d93ab)}
+  .chart-lbl{margin-top:7px;text-align:center;font-size:.88rem;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+  .chart-lbl b{display:block;font-family:"Cairo","Tajawal",sans-serif;font-size:.98rem;color:var(--navy2)}
+  .chart-lbl b.dist{color:#a8841a}
+  .chart-lbl.level-lbl{font-weight:800;color:var(--ink);font-size:.94rem}
+  .chart-empty{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--line);border-radius:12px;
+    padding:22px 18px;background:var(--zebra);color:var(--muted);font-weight:800;font-size:1.05rem}
+  .chart-empty .ico{width:28px;height:28px;flex:none;color:var(--blue)}
+  @media (max-width:760px){
+    .chart-panel{padding:14px 10px 10px}
+    .chart-cols{gap:6px}
+    .chart-track{height:180px;width:88%}
+    .chart-val{font-size:.95rem}
+    .chart-lbl{font-size:.78rem}
+    .chart-lbl .cname{display:none}
+    .chart-lbl.level-lbl{font-size:.8rem}
+  }
+  /* في ملف PDF ومعاينة الطباعة يظهر اسم المعيار كاملا تحت عموده
+     حتى على الهاتف، فلا يقتصر على رمزه كما على شاشة الهاتف */
+  .pdf-stage .chart-lbl .cname{display:block}
   /* lists */
   .name-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:0;padding:0;list-style:none;counter-reset:pupil}
   .name-list li{border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:var(--zebra);font-weight:700}
@@ -498,6 +542,7 @@
   body.printing .ex-count{display:none!important}
   body.printing input,body.printing select,body.printing textarea{border:none!important;background:transparent!important;appearance:none;-webkit-appearance:none}
   body.printing[data-print-target="sec-table"] section.card:not(#sec-table),
+  body.printing[data-print-target="sec-chart"] section.card:not(#sec-chart),
   body.printing[data-print-target="sec-names"] section.card:not(#sec-names),
   body.printing[data-print-target="sec-errors"] section.card:not(#sec-errors),
   body.printing[data-print-target="sec-support"] section.card:not(#sec-support),
@@ -539,6 +584,7 @@
     section#sec-table{break-before:auto}
     body[data-print-target]:not([data-print-target="all"]) section.card{break-before:auto}
     body[data-print-target="sec-table"] section.card:not(#sec-table),
+    body[data-print-target="sec-chart"] section.card:not(#sec-chart),
     body[data-print-target="sec-names"] section.card:not(#sec-names),
     body[data-print-target="sec-errors"] section.card:not(#sec-errors),
     body[data-print-target="sec-support"] section.card:not(#sec-support),
@@ -605,8 +651,14 @@
     table.errors textarea{min-height:86px}
     .print-head,table.grades thead th,table.errors thead th,
     .crit-row .tag,.sub-row .tag,td.subtotal,.bar>i,.sec-title .num,
-    .support-box,.ex-card,.ex-tag,.ex-bar>i,.ex-members,.ws-lines{
+    .support-box,.ex-card,.ex-tag,.ex-bar>i,.ex-members,.ws-lines,
+    .chart-panel,.chart-fill,.chart-track{
       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+    /* الرسم البياني يُطبع مع النتائج بترويسته، واسما المعيار
+       ومستوى التملك ظاهران كاملين تحت كل عمود */
+    .chart-lbl .cname{display:block}
+    .chart-track{height:205px}
+    .chart-panel{background:#fff;break-inside:avoid}
     /* كل صفحة ورقة عمل في صفحة مستقلة بترويستها، وبطاقة في كل سطر،
        مضغوطة حتى تبقى الصفحة الواحدة في ورقة A4 واحدة */
     .ex-grid{grid-template-columns:1fr;gap:10px}
@@ -1117,6 +1169,7 @@
   <nav class="chips">
     <a href="#sec-criteria"><span class="ico-slot" data-icon="sliders"></span><span data-i18n="chipCriteria">ضبط المعايير</span></a>
     <a href="#sec-table"><span class="ico-slot" data-icon="clipboard-list"></span><span data-i18n="chipTable">الجدول المحوصل</span></a>
+    <a href="#sec-chart"><span class="ico-slot" data-icon="chart"></span><span data-i18n="chipChart">الرسم البياني</span></a>
     <a href="#sec-names"><span class="ico-slot" data-icon="users"></span><span data-i18n="chipNames">قائمة الأسماء</span></a>
     <a href="#sec-errors"><span class="ico-slot" data-icon="search"></span><span data-i18n="chipErrors">تعيين الأخطاء</span></a>
     <a href="#sec-support"><span class="ico-slot" data-icon="heart"></span><span data-i18n="chipSupport">الدعم والعلاج</span></a>
@@ -1184,6 +1237,15 @@
       <span class="count" id="row-count"></span>
     </div>
     <div class="summary" id="summary"></div>
+  </section>
+
+  <!-- الرسم البياني لنتائج القسم: رسمان يتحدثان آليا من الدرجات
+       المدخلة في الجدول المحوصل، ويظهران في الطباعة وملف PDF
+       مع النتائج بترويستهما الخاصة -->
+  <section class="card" id="sec-chart">
+    <h2 class="sec-title"><span class="sec-ico c-chart" aria-hidden="true"><span class="ico-slot" data-icon="chart"></span></span> <span data-i18n="chartTitle">الرسم البياني لنتائج القسم</span></h2>
+    <p class="sec-desc" data-i18n="chartDesc">يتحدث الرسمان آليا كلما تغيّرت درجة في الجدول المحوصل: نسبة المحققين للتملك في كل معيار، وتوزيع التلاميذ حسب مستويات التملك المحسوبة لكل تلميذ.</p>
+    <div id="chart-box"></div>
   </section>
 
   <!-- قائمة الأسماء -->
@@ -1405,7 +1467,7 @@
       downloadCsv:"تنزيل الجدول CSV", clearScores:"مسح الدرجات",
       confirmClear:"تأكيد مسح الدرجات؟",
       sessionNote:"أسماء مبدئية بألقاب من وحي الخيال (24 اسما، مثل بن عبد الله وبنت محمود) مدرجة للتجربة فقط، فاستبدلها بأسماء تلاميذك، والدرجات فارغة. اختر لغة الدفتر منذ البداية (عربية أو فرنسية أو إنجليزية) فيتغيّر الدفتر بأكمله، ثم اختر المادة فتظهر معاييرها من البرامج الرسمية للدرجة الثالثة، واكتب الدرجات (اكتب «غ» للغائب). تُحفظ البيانات في هذه الجلسة فقط، فنزّل نسخة CSV قبل إغلاق الصفحة.",
-      chipCriteria:"ضبط المعايير", chipTable:"الجدول المحوصل", chipNames:"قائمة الأسماء",
+      chipCriteria:"ضبط المعايير", chipTable:"الجدول المحوصل", chipChart:"الرسم البياني", chipNames:"قائمة الأسماء",
       chipErrors:"تعيين الأخطاء", chipSupport:"الدعم والعلاج",
       chipExTreat:"تمارين العلاج", chipExHelp:"تمارين الدعم", chipExEnrich:"أنشطة الإثراء",
       exTreatTitle:"تمارين مقترحة — مجموعة العلاج",
@@ -1440,6 +1502,11 @@
       sec1Title:"ضبط معايير المادة", sec2Title:"الجدول المحوصل لنتائج التلاميذ",
       sec3Title:"قائمة أسماء التلاميذ", sec4Title:"جدول تعيين الأخطاء",
       sec5Title:"وثيقة منهجية للدعم والعلاج",
+      chartTitle:"الرسم البياني لنتائج القسم",
+      chartDesc:"يتحدث الرسمان آليا كلما تغيّرت درجة في الجدول المحوصل: نسبة المحققين للتملك في كل معيار، وتوزيع التلاميذ حسب مستويات التملك المحسوبة لكل تلميذ.",
+      chartCritTitle:"نسبة المحققين للتملك في كل معيار",
+      chartLevelTitle:"توزيع التلاميذ حسب مستوى التملك",
+      chartEmpty:"أدخل الدرجات لعرض الرسم البياني",
       sec1Desc:"تُضبط المعايير انطلاقا من المادة المختارة، ويمكن تعديل اسم كل معيار وعدده الأقصى ونوعه، أو إضافة معيار وحذفه. ويمكن تقسيم كل معيار إلى معايير فرعية (مع1أ، مع1ب...) بزر «تقسيم إلى معايير فرعية»: يُدخل عدد أقصى ودرجة لكل معيار فرعي، ويكون العدد الأقصى للمعيار مجموع أعداد معاييره الفرعية، ويُحسب مجموع المعيار آليا في الجدول. عتبة التملك هي ثلثا العدد الأقصى. المعايير معتمدة من البرامج الرسمية للدرجة الثالثة، ومجموع الرياضيات 16 نقطة وبقية المواد 20 نقطة، وكلها قابلة للتعديل من المربي.",
       sec2Desc:"اكتب درجة كل معيار (أو معيار فرعي) في حدود عدده الأقصى المضبوط في القسم 1، واكتب «غ» للغائب. أي عدد أكبر من العدد المسموح به يُرفض فورا مع الإشارة إلى الخطأ، ولا يُحتسب في المجموع.",
       sec3Desc:"تتكوّن هذه القائمة آليا من الأسماء التي تكتبها في الجدول المحوصل.",
@@ -1531,7 +1598,7 @@
       downloadCsv:"Télécharger le tableau CSV", clearScores:"Effacer les notes",
       confirmClear:"Confirmer l'effacement des notes ?",
       sessionNote:"Des noms provisoires aux patronymes imaginaires (24 noms, comme Ben Abdallah et Bent Mahmoud) sont insérés à titre d'essai : remplacez-les par les noms de vos élèves ; les notes sont vides. Choisissez d'abord la langue du cahier (arabe, français ou anglais) : tout le cahier change. Choisissez ensuite la matière pour afficher ses critères tirés des programmes officiels du 3e degré, puis saisissez les notes (écrivez « abs » pour un absent). Les données ne sont conservées que pendant cette session : téléchargez une copie CSV avant de fermer la page.",
-      chipCriteria:"Critères", chipTable:"Tableau récapitulatif", chipNames:"Liste des noms",
+      chipCriteria:"Critères", chipTable:"Tableau récapitulatif", chipChart:"Graphique", chipNames:"Liste des noms",
       chipErrors:"Repérage des erreurs", chipSupport:"Soutien et remédiation",
       chipExTreat:"Exercices de remédiation", chipExHelp:"Exercices de soutien", chipExEnrich:"Activités d'enrichissement",
       exTreatTitle:"Exercices proposés — Groupe de remédiation",
@@ -1570,6 +1637,11 @@
       sec3Title:"Liste des noms des élèves",
       sec4Title:"Tableau de repérage des erreurs",
       sec5Title:"Document méthodologique de soutien et de remédiation",
+      chartTitle:"Graphique des résultats de la classe",
+      chartDesc:"Les deux graphiques se mettent à jour automatiquement dès qu'une note change dans le tableau récapitulatif : le pourcentage d'élèves ayant atteint la maîtrise dans chaque critère, et la répartition des élèves selon les niveaux de maîtrise calculés pour chacun.",
+      chartCritTitle:"Pourcentage d'élèves ayant atteint la maîtrise par critère",
+      chartLevelTitle:"Répartition des élèves par niveau de maîtrise",
+      chartEmpty:"Saisissez les notes pour afficher le graphique",
       sec1Desc:"Les critères sont réglés à partir de la matière choisie ; vous pouvez modifier le nom, la note maximale et le type de chaque critère, ou en ajouter et en supprimer. Chaque critère peut être divisé en sous-critères (C1a, C1b...) avec le bouton « Diviser en sous-critères » : on saisit une note maximale et une note pour chaque sous-critère, la note maximale du critère est la somme de celles de ses sous-critères, et son total est calculé automatiquement dans le tableau. Le seuil de maîtrise est les deux tiers de la note maximale. Les critères sont tirés des programmes officiels du 3e degré ; le total des mathématiques est de 16 points et celui des autres matières de 20 points, tous modifiables par l'enseignant.",
       sec2Desc:"Saisissez la note de chaque critère (ou sous-critère) dans la limite de sa note maximale réglée à la section 1, et écrivez « abs » pour un absent. Tout nombre supérieur au maximum autorisé est refusé immédiatement avec un signalement de l'erreur et n'est pas compté dans le total.",
       sec3Desc:"Cette liste se forme automatiquement à partir des noms saisis dans le tableau récapitulatif.",
@@ -1662,7 +1734,7 @@
       downloadCsv:"Download table CSV", clearScores:"Clear scores",
       confirmClear:"Confirm clearing the scores?",
       sessionNote:"Provisional names with imaginary surnames (24 names, such as Ben Abdallah and Bent Mahmoud) are inserted for trial only: replace them with your pupils' names; the scores are empty. Choose the notebook language from the start (Arabic, French or English) and the whole notebook changes, then choose the subject to show its criteria from the official third-level programmes, and enter the scores (write “abs” for an absent pupil). Data is kept only for this session, so download a CSV copy before closing the page.",
-      chipCriteria:"Criteria", chipTable:"Summary table", chipNames:"Names list",
+      chipCriteria:"Criteria", chipTable:"Summary table", chipChart:"Chart", chipNames:"Names list",
       chipErrors:"Error identification", chipSupport:"Support and remediation",
       chipExTreat:"Remediation exercises", chipExHelp:"Support exercises", chipExEnrich:"Enrichment activities",
       exTreatTitle:"Suggested exercises — Remediation group",
@@ -1701,6 +1773,11 @@
       sec3Title:"List of pupils' names",
       sec4Title:"Error identification table",
       sec5Title:"Methodological document for support and remediation",
+      chartTitle:"Class results chart",
+      chartDesc:"Both charts update automatically whenever a score changes in the summary table: the percentage of pupils reaching mastery in each criterion, and the pupils grouped by the mastery level calculated for each of them.",
+      chartCritTitle:"Percentage of pupils reaching mastery in each criterion",
+      chartLevelTitle:"Pupils by mastery level",
+      chartEmpty:"Enter scores to display the chart",
       sec1Desc:"The criteria are set from the chosen subject; you can edit each criterion's name, maximum score and type, or add and delete criteria. Each criterion can be split into sub-criteria (C1a, C1b...) with the “Split into sub-criteria” button: a maximum score and a score are entered for each sub-criterion, the criterion's maximum is the sum of its sub-criteria maxima, and its total is calculated automatically in the table. The mastery threshold is two thirds of the maximum score. The criteria come from the official third-level programmes; mathematics totals 16 points and the other subjects 20 points, all editable by the teacher.",
       sec2Desc:"Enter the score for each criterion (or sub-criterion) within its maximum set in section 1, and write “abs” for an absent pupil. Any number above the allowed maximum is rejected immediately with an error indication and is not counted in the total.",
       sec3Desc:"This list is formed automatically from the names you write in the summary table.",
@@ -2568,6 +2645,7 @@
     lastOverCount = overCount;
     renderScoreError();
     renderSummary(results);
+    renderCharts(results);
     renderNames();
     renderErrorNames(results);
     renderGroups(results);
@@ -2600,6 +2678,66 @@
       + (pctT==null ? '<div class="lbl">'+t("noData")+'</div>'
                     : '<div class="pct-below">'+t("pctBelow")(pct(100-pctT))+'</div>') + '</div>');
     $("summary").innerHTML = cards.join("");
+  }
+  /* الرسم البياني لنتائج القسم: عمود لكل معيار (أو معيار فرعي عند
+     التقسيم) بنسبة المحققين للتملك نفسها التي تعرضها بطاقات
+     الملخص فوقه، وعمود لكل مستوى من مستويات التملك المحسوبة
+     لكل تلميذ في الجدول (التملك الأقصى، التملك الأدنى، دون
+     التملك الأدنى، انعدام التملك، غائب) بعدد تلاميذه. يتحدث
+     مع كل درجة لأن updateComputed يناديه، وقبل إدخال أي درجة
+     تظهر رسالة الفراغ بدل أعمدة خالية */
+  function renderCharts(results){
+    var box = $("chart-box");
+    if (!box) return;
+    var hasData = results.some(function(res){
+      return res.any || res.levelKey === "absentWord";
+    });
+    if (!hasData){
+      box.innerHTML = '<div class="chart-empty">' + icon("chart")
+        + '<span>' + esc(t("chartEmpty")) + '</span></div>';
+      return;
+    }
+    var critCols = leaves().map(function(lf, li){
+      var entered = 0, ok = 0;
+      results.forEach(function(res){
+        var v = res.vals[li];
+        if (typeof v === "number"){ entered++; if (v >= lf.max*2/3 - 1e-9) ok++; }
+      });
+      var pctOk = entered ? Math.round(ok/entered*100) : null;
+      var h = pctOk || 0;
+      return '<div class="chart-col">'
+        + '<span class="chart-val">' + (pctOk == null ? "—" : pct(pctOk)) + '</span>'
+        + '<div class="chart-track"><i class="chart-fill '
+        + (lf.type === "dist" ? "crit-dist" : "crit") + '" style="height:'
+        + h + '%' + (h > 0 ? ";min-height:3px" : "") + '"></i></div>'
+        + '<span class="chart-lbl"><b' + (lf.type === "dist" ? ' class="dist"' : "")
+        + '>' + esc(lf.tag) + '</b><span class="cname">' + esc(lf.displayName)
+        + '</span></span></div>';
+    }).join("");
+    var levelKeys = [
+      ["lvlMax", "fill-max"], ["lvlMin", "fill-min"],
+      ["lvlBelow", "fill-below"], ["lvlNone", "fill-none"],
+      ["absentWord", "fill-absent"]
+    ];
+    var counts = levelKeys.map(function(pair){
+      return results.filter(function(res){ return res.levelKey === pair[0]; }).length;
+    });
+    var maxCount = Math.max.apply(null, counts.concat([1]));
+    var levelCols = levelKeys.map(function(pair, i){
+      var h = Math.round(counts[i] / maxCount * 100);
+      return '<div class="chart-col">'
+        + '<span class="chart-val">' + counts[i] + '</span>'
+        + '<div class="chart-track"><i class="chart-fill ' + pair[1]
+        + '" style="height:' + h + '%'
+        + (counts[i] > 0 ? ";min-height:3px" : "") + '"></i></div>'
+        + '<span class="chart-lbl level-lbl">' + esc(t(pair[0])) + '</span></div>';
+    }).join("");
+    box.innerHTML = '<div class="chart-grid">'
+      + '<div class="chart-panel"><h3>' + icon("chart") + esc(t("chartCritTitle"))
+      + '</h3><div class="chart-cols">' + critCols + '</div></div>'
+      + '<div class="chart-panel"><h3>' + icon("users") + esc(t("chartLevelTitle"))
+      + '</h3><div class="chart-cols">' + levelCols + '</div></div>'
+      + '</div>';
   }
   function renderNames(){
     var named = state.rows.map(function(r,i){ return {n:r.name.trim(), i:i}; }).filter(function(x){ return x.n; });
@@ -3621,7 +3759,7 @@
   /* ضبط معايير المادة لا يُطبع، فلا ورقة طباعة له */
   /* أوراق الطباعة: الجدول والقائمة والتعيين والوثيقة، ثم صفحات
      أوراق العمل الست (صفحتان لكل مجموعة) */
-  var SHEETS = ["sec-table", "sec-names", "sec-errors", "sec-support",
+  var SHEETS = ["sec-table", "sec-chart", "sec-names", "sec-errors", "sec-support",
     "sec-ex-treat-1", "sec-ex-treat-2", "sec-ex-help-1", "sec-ex-help-2",
     "sec-ex-enrich-1", "sec-ex-enrich-2"];
   /* معيّنات الإطار الزخرفي: في الزوايا الأربع ومنتصف الحافتين
@@ -3732,7 +3870,7 @@
     window.scrollTo(0,0);
   }
   function sheetTitle(target){
-    var titles = {"sec-table":"sec2Title", "sec-names":"sec3Title",
+    var titles = {"sec-table":"sec2Title", "sec-chart":"chartTitle", "sec-names":"sec3Title",
                   "sec-errors":"sec4Title", "sec-support":"sec5Title",
                   "sec-ex-treat":"exTreatTitle", "sec-ex-help":"exHelpTitle",
                   "sec-ex-enrich":"exEnrichTitle"};
