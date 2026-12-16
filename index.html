@@ -845,6 +845,69 @@
     .welcome{display:none!important}
     body.welcome-open{overflow:visible}
   }
+  /* ---------- نافذة جانبية تُعلم بأن أسماء الغلاف قابلة للتغيير ----------
+     تظهر بعد الدخول إلى الدفتر في جانب الشاشة (أسفل الجهة
+     المقابلة لبداية السطر) بنفس هوية الغلاف الكحلية والذهبية،
+     وتُعلم الزميل المعلم أنه يستطيع تغيير اسم المدرسة واسم
+     المربي والقسم بالنقر على الاسم نفسه في الغلاف. النقر على
+     أحد أسطرها ينقله إلى الخانة نفسها ليكتب الاسم الجديد،
+     وتُغلق بزر الإغلاق أو بزر «حسناً، فهمت». لا تظهر في
+     الطباعة ولا في ملف PDF */
+  .cover-note{position:fixed;z-index:70;inset-inline-end:18px;
+    bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    width:min(332px,calc(100vw - 36px));color:#fff;border:1.5px solid rgba(233,199,102,.85);
+    border-radius:18px;padding:16px 18px 15px;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 0%,rgba(233,199,102,.20),transparent 62%),
+      linear-gradient(155deg,#0a2e57 0%,#11467e 55%,#0b5a63 100%);
+    box-shadow:0 16px 42px rgba(10,30,55,.42);
+    opacity:0;pointer-events:none;transition:opacity .4s ease,transform .4s ease}
+  html[dir="rtl"] .cover-note{transform:translateX(-28px)}
+  html[dir="ltr"] .cover-note{transform:translateX(28px)}
+  .cover-note.show{opacity:1;pointer-events:auto}
+  html[dir] .cover-note.show{transform:none}
+  .cover-note[hidden]{display:none}
+  @media (prefers-reduced-motion: reduce){
+    .cover-note{transition:none}
+    html[dir] .cover-note{transform:none}
+  }
+  .cover-note-head{display:flex;align-items:center;gap:10px}
+  .cover-note-ico{display:inline-flex;align-items:center;justify-content:center;flex:none;
+    width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(233,199,102,.85);
+    background:rgba(255,255,255,.09);color:#ffd94d}
+  .cover-note-ico .ico{width:21px;height:21px}
+  .cover-note-title{margin:0;flex:1;min-width:0;font-family:"Cairo","Tajawal",sans-serif;
+    font-weight:900;font-size:1.14rem;line-height:1.45;color:#ffd94d}
+  .cover-note-close{flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;
+    border:1.5px solid rgba(233,199,102,.6);background:transparent;color:#eaf3fb}
+  .cover-note-close:hover{background:rgba(255,255,255,.14);border-color:#e9c766}
+  .cover-note-close:focus-visible,.cover-note-row:focus-visible,.cover-note-ok:focus-visible{
+    outline:3px solid #ffd94d;outline-offset:2px}
+  .cover-note-body{margin:9px 0 0;font-size:.98rem;font-weight:600;line-height:1.75;color:#eaf3fb}
+  .cover-note-rows{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .cover-note-row{display:flex;align-items:center;gap:9px;width:100%;text-align:start;
+    background:rgba(255,255,255,.09);border:1.5px solid rgba(233,199,102,.5);
+    border-radius:12px;color:#fff;padding:9px 13px;font-size:1rem;font-weight:800;
+    transition:background .15s ease,border-color .15s ease}
+  .cover-note-row:hover{background:rgba(255,255,255,.17);border-color:#e9c766}
+  @media (prefers-reduced-motion: reduce){ .cover-note-row{transition:none} }
+  .cover-note-row .ico{color:#ffd94d;width:1.15em;height:1.15em}
+  .cover-note-row .row-name{flex:1;min-width:0}
+  .cover-note-row .row-chev{display:inline-flex;color:#7fe3d4}
+  html[dir="ltr"] .cover-note-row .row-chev{transform:scaleX(-1)}
+  .cover-note-hint{margin:9px 0 0;font-size:.87rem;font-weight:600;color:#bcd6ea;line-height:1.6}
+  .cover-note-ok{margin-top:12px;width:100%;background:#ffd94d;border-color:#ffd94d;
+    color:#17283c;border-radius:999px;padding:9px 18px;font-weight:900;font-size:1rem}
+  .cover-note-ok:hover{background:#ffe27a}
+  @media (max-width:760px){
+    .cover-note{inset-inline:12px;width:auto;
+      bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      padding:14px 15px 13px}
+  }
+  body.printing .cover-note{display:none!important}
+  @media print{
+    .cover-note{display:none!important}
+  }
 </style>
 </head>
 <body class="welcome-open">
@@ -901,11 +964,43 @@
       </div>
       <p class="welcome-sign">
         <span lang="ar" dir="rtl">مع تحيات زميلكم المربي جمال الشتيوي — المدرسة الابتدائية بورقيبة قصور الساف</span>
-        <span lang="fr" dir="ltr">Jamal Chtioui — École primaire Bourguiba, Ksour Essef</span>
+        <span lang="fr" dir="ltr">chtioui jamel — École primaire Bourguiba, Ksour Essef</span>
       </p>
     </div>
   </div>
 </div>
+
+<!-- نافذة جانبية تظهر بعد الدخول إلى الدفتر: تُعلم الزميل المعلم
+     أنه يستطيع تغيير اسم المدرسة واسم المربي والقسم بالنقر على
+     الاسم نفسه في الغلاف، والنقر على أحد أسطرها ينقله إلى
+     الخانة نفسها ليكتب الاسم الجديد مباشرة -->
+<aside class="cover-note" id="cover-note" role="note" aria-labelledby="cover-note-title" hidden>
+  <div class="cover-note-head">
+    <span class="cover-note-ico" aria-hidden="true"><span class="ico-slot" data-icon="pencil"></span></span>
+    <p class="cover-note-title" id="cover-note-title" data-i18n="coverNoteTitle">عدّل بالنقر على الاسم</p>
+    <button type="button" class="cover-note-close" id="cover-note-close" aria-label="إغلاق النافذة" data-i18n-aria="coverNoteClose"><span class="ico-slot" data-icon="x"></span></button>
+  </div>
+  <p class="cover-note-body" data-i18n="coverNoteBody">اسم المدرسة واسم المربي والقسم في الغلاف ليست ثابتة: انقر على الاسم نفسه واكتب الاسم الجديد مباشرة.</p>
+  <div class="cover-note-rows">
+    <button type="button" class="cover-note-row" data-focus-field="f-school">
+      <span class="ico-slot" data-icon="school"></span>
+      <span class="row-name" data-i18n="coverNoteSchool">اسم المدرسة</span>
+      <span class="row-chev" aria-hidden="true"><span class="ico-slot" data-icon="chevron-left"></span></span>
+    </button>
+    <button type="button" class="cover-note-row" data-focus-field="f-teacher">
+      <span class="ico-slot" data-icon="user"></span>
+      <span class="row-name" data-i18n="coverNoteTeacher">اسم المربي</span>
+      <span class="row-chev" aria-hidden="true"><span class="ico-slot" data-icon="chevron-left"></span></span>
+    </button>
+    <button type="button" class="cover-note-row" data-focus-field="f-class">
+      <span class="ico-slot" data-icon="users"></span>
+      <span class="row-name" data-i18n="coverNoteClass">القسم</span>
+      <span class="row-chev" aria-hidden="true"><span class="ico-slot" data-icon="chevron-left"></span></span>
+    </button>
+  </div>
+  <p class="cover-note-hint" data-i18n="coverNoteHint">انقر على أحدها للانتقال إليه وكتابة الاسم الجديد.</p>
+  <button type="button" class="cover-note-ok" id="cover-note-ok" data-i18n="coverNoteOk">حسناً، فهمت</button>
+</aside>
 
 <div class="wrap">
 
@@ -1007,8 +1102,8 @@
         </select>
       </div>
       <div class="field">
-        <label for="f-period"><span class="ico-slot" data-icon="clock"></span><span data-i18n="periodLabel">فترة أو وحدة</span></label>
-        <input id="f-period" type="text" inputmode="numeric" value="3">
+        <label for="f-period"><span class="ico-slot" data-icon="clock"></span><span data-i18n="periodLabel">رقم الفترة أو الوحدة</span></label>
+        <input id="f-period" type="text" value="3" placeholder="اكتب الرقم هنا" data-i18n-ph="periodPlaceholder" autocomplete="off" />
       </div>
       <div class="actions">
         <button type="button" id="btn-print"><span class="ico-slot" data-icon="file-down"></span><span data-i18n="downloadNotebookPdf">تنزيل الدفتر PDF</span></button>
@@ -1074,7 +1169,7 @@
     <div class="title-bar">
       <div id="bar-subject">المادة: الرياضيات</div>
       <div class="mid" id="bar-title">جدول محوصل لنتائج التلاميذ</div>
-      <div id="bar-period">الفترة: 3</div>
+      <div id="bar-period">فترة أو وحدة: 3</div>
     </div>
     <div id="score-error" class="score-error no-print" role="alert" aria-live="assertive" hidden><span id="score-error-text"></span><button type="button" id="score-error-close" aria-label="إغلاق رسالة الخطأ" data-i18n-aria="closeErrAria">×</button></div>
     <div class="table-scroll">
@@ -1299,8 +1394,13 @@
       schoolLabel:"مدرسة", classLabel:"المستوى", classPlaceholder:"مثال: السادسة ج",
       yearLabel:"السنة الدراسية", year1Aria:"السنة الأولى", year2Aria:"السنة الثانية",
       editTitle:"اضغط للتعديل", languageLabel:"لغة الدفتر",
+      coverNoteTitle:"عدّل بالنقر على الاسم",
+      coverNoteBody:"اسم المدرسة واسم المربي والقسم في الغلاف ليست ثابتة: انقر على الاسم نفسه واكتب الاسم الجديد مباشرة.",
+      coverNoteSchool:"اسم المدرسة", coverNoteTeacher:"اسم المربي", coverNoteClass:"القسم",
+      coverNoteHint:"انقر على أحدها للانتقال إليه وكتابة الاسم الجديد.",
+      coverNoteOk:"حسناً، فهمت", coverNoteClose:"إغلاق النافذة",
       languageHint:"اختر لغة الدفتر منذ البداية، فيتغيّر الدفتر بأكمله: الغلاف والجداول وتعيين الأخطاء والدعم والعلاج والتمارين والطباعة وملف PDF.",
-      subjectLabel:"المادة", periodLabel:"فترة أو وحدة",
+      subjectLabel:"المادة", periodLabel:"رقم الفترة أو الوحدة", periodPlaceholder:"اكتب الرقم هنا",
       downloadNotebookPdf:"تنزيل الدفتر PDF",
       downloadCsv:"تنزيل الجدول CSV", clearScores:"مسح الدرجات",
       confirmClear:"تأكيد مسح الدرجات؟",
@@ -1363,7 +1463,7 @@
       addRow:"إضافة صف", delRow:"حذف آخر صف",
       rowCount:function(n){ return "عدد الصفوف: "+n; },
       barSubject:function(label){ return "المادة: "+label; },
-      barPeriod:function(p){ return "الفترة: "+p; },
+      barPeriod:function(p){ return "فترة أو وحدة: "+p; },
       absentWord:"غائب", lvlMax:"التملك الأقصى", lvlMin:"التملك الأدنى",
       lvlNone:"انعدام التملك", lvlBelow:"دون التملك الأدنى",
       closeErrAria:"إغلاق رسالة الخطأ",
@@ -1398,11 +1498,11 @@
       errNone:"لا أحد بعد (أو لم تُدخل الدرجات والأسماء).",
       grpTreat:"مجموعة العلاج", grpHelp:"مجموعة الدعم", grpEnrich:"مجموعة الإثراء / التميز",
       grpNone:"لا أحد بعد.",
-      supportHead:function(cls,subj,p){ return "القسم: "+cls+" — المادة: "+subj+" — الفترة: "+p; },
+      supportHead:function(cls,subj,p){ return "القسم: "+cls+" — المادة: "+subj+" — فترة أو وحدة: "+p; },
       ruleNote:"قاعدة التصنيف الآلي: العلاج لمن لم يبلغ عتبة التملك في معيارين فأكثر من معايير الحد الأدنى، والدعم لمن لم يبلغها في معيار واحد، والإثراء لمن حقق التملك في جميع معايير الحد الأدنى. وعند تقسيم معيار إلى معايير فرعية يُحتسب التملك على مستوى المعيار كاملا بمجموع معاييره الفرعية. ولكل مجموعة ورقة عمل من صفحتين، لكل صفحة ترويستها الخاصة وتمارينها المقترحة وفق تعثرات تلاميذها في كل معيار مع مساحة كتابة أمام كل تمرين (الأقسام من 6 إلى 11).",
       greeting:"مع تحيات زميلكم المربي جمال الشتيوي — المدرسة الابتدائية بورقيبة قصور الساف",
       signatureAria:"إمضاء المربي جمال الشتيوي",
-      classPrefix:"القسم: ", periodWord:"الفترة",
+      classPrefix:"القسم: ", periodWord:"فترة أو وحدة",
       printFilePrefix:"طباعة - ", csvFilePrefix:"جدول محوصل - ",
       printNote:"إن لم تفتح نافذة الطباعة تلقائيا، اطبع من متصفحك واختر «حفظ بصيغة PDF».",
       pdfPreparing:"جارٍ تجهيز ملف PDF...",
@@ -1420,8 +1520,13 @@
       classPlaceholder:"Ex. : 6e année C", yearLabel:"Année scolaire",
       year1Aria:"Première année", year2Aria:"Deuxième année",
       editTitle:"Cliquer pour modifier", languageLabel:"Langue du cahier",
+      coverNoteTitle:"Modifiez en cliquant sur le nom",
+      coverNoteBody:"Le nom de l'école, le nom de l'enseignant et la classe sur la couverture ne sont pas figés : cliquez sur le nom lui-même et écrivez directement le nouveau nom.",
+      coverNoteSchool:"Nom de l'école", coverNoteTeacher:"Nom de l'enseignant", coverNoteClass:"La classe",
+      coverNoteHint:"Cliquez sur l'un d'eux pour y aller et écrire le nouveau nom.",
+      coverNoteOk:"J'ai compris", coverNoteClose:"Fermer la fenêtre",
       languageHint:"Choisissez la langue du cahier dès le début : tout le cahier change — couverture, tableaux, identification des erreurs, soutien et remédiation, exercices, impression et fichier PDF.",
-      subjectLabel:"Matière", periodLabel:"Période ou unité",
+      subjectLabel:"Matière", periodLabel:"Numéro de période ou d'unité", periodPlaceholder:"Écrivez le numéro ici",
       downloadNotebookPdf:"Télécharger le cahier en PDF",
       downloadCsv:"Télécharger le tableau CSV", clearScores:"Effacer les notes",
       confirmClear:"Confirmer l'effacement des notes ?",
@@ -1488,7 +1593,7 @@
       addRow:"Ajouter une ligne", delRow:"Supprimer la dernière ligne",
       rowCount:function(n){ return "Nombre de lignes : "+n; },
       barSubject:function(label){ return "Matière : "+label; },
-      barPeriod:function(p){ return "Période : "+p; },
+      barPeriod:function(p){ return "Période ou unité : "+p; },
       absentWord:"Absent", lvlMax:"Maîtrise maximale", lvlMin:"Maîtrise minimale",
       lvlNone:"Aucune maîtrise", lvlBelow:"Sous la maîtrise minimale",
       closeErrAria:"Fermer le message d'erreur",
@@ -1524,11 +1629,11 @@
       errNone:"Personne pour le moment (ou notes et noms non encore saisis).",
       grpTreat:"Groupe de remédiation", grpHelp:"Groupe de soutien",
       grpEnrich:"Groupe d'enrichissement / excellence", grpNone:"Personne pour le moment.",
-      supportHead:function(cls,subj,p){ return "Classe : "+cls+" — Matière : "+subj+" — Période : "+p; },
+      supportHead:function(cls,subj,p){ return "Classe : "+cls+" — Matière : "+subj+" — Période ou unité : "+p; },
       ruleNote:"Règle de classement automatique : la remédiation pour qui n'a pas atteint le seuil de maîtrise dans au moins deux critères du minimum requis, le soutien pour qui ne l'a pas atteint dans un seul critère, et l'enrichissement pour qui a atteint la maîtrise dans tous les critères du minimum requis. Quand un critère est divisé en sous-critères, la maîtrise est calculée au niveau du critère entier, par la somme de ses sous-critères. Chaque groupe a une fiche de travail de deux pages, chaque page avec son propre en-tête et ses exercices proposés selon les difficultés de ses élèves dans chaque critère, avec un espace pour écrire devant chaque exercice (sections 6 à 11).",
-      greeting:"Avec les salutations de votre collègue, l'enseignant Jamal Chtioui — École primaire Bourguiba, Ksour Essef",
-      signatureAria:"Signature de l'enseignant Jamal Chtioui",
-      classPrefix:"Classe : ", periodWord:"Période",
+      greeting:"Avec les salutations de votre collègue, l'enseignant chtioui jamel — École primaire Bourguiba, Ksour Essef",
+      signatureAria:"Signature de l'enseignant chtioui jamel",
+      classPrefix:"Classe : ", periodWord:"Période ou unité",
       printFilePrefix:"Impression - ", csvFilePrefix:"Tableau récapitulatif - ",
       printNote:"Si la fenêtre d'impression ne s'ouvre pas automatiquement, imprimez depuis votre navigateur et choisissez « Enregistrer au format PDF ».",
       pdfPreparing:"Préparation du fichier PDF...",
@@ -1546,8 +1651,13 @@
       classPlaceholder:"E.g. 6th Year C", yearLabel:"School year",
       year1Aria:"First year", year2Aria:"Second year",
       editTitle:"Click to edit", languageLabel:"Notebook language",
+      coverNoteTitle:"Edit by clicking the name",
+      coverNoteBody:"The school name, the teacher's name and the class on the cover are not fixed: click the name itself and type the new name directly.",
+      coverNoteSchool:"School name", coverNoteTeacher:"Teacher's name", coverNoteClass:"Class",
+      coverNoteHint:"Tap one of them to jump to it and type the new name.",
+      coverNoteOk:"Got it", coverNoteClose:"Close this note",
       languageHint:"Choose the notebook language from the start and the whole notebook changes: cover, tables, error identification, support and remediation, exercises, printing and the PDF file.",
-      subjectLabel:"Subject", periodLabel:"Period or unit",
+      subjectLabel:"Subject", periodLabel:"Period or unit number", periodPlaceholder:"Type the number here",
       downloadNotebookPdf:"Download notebook PDF",
       downloadCsv:"Download table CSV", clearScores:"Clear scores",
       confirmClear:"Confirm clearing the scores?",
@@ -1614,7 +1724,7 @@
       addRow:"Add a row", delRow:"Delete last row",
       rowCount:function(n){ return "Number of rows: "+n; },
       barSubject:function(label){ return "Subject: "+label; },
-      barPeriod:function(p){ return "Period: "+p; },
+      barPeriod:function(p){ return "Period or unit: "+p; },
       absentWord:"Absent", lvlMax:"Maximum mastery", lvlMin:"Minimum mastery",
       lvlNone:"No mastery", lvlBelow:"Below minimum mastery",
       closeErrAria:"Close error message",
@@ -1650,11 +1760,11 @@
       errNone:"No one yet (or scores and names not entered yet).",
       grpTreat:"Remediation group", grpHelp:"Support group",
       grpEnrich:"Enrichment / excellence group", grpNone:"No one yet.",
-      supportHead:function(cls,subj,p){ return "Class: "+cls+" — Subject: "+subj+" — Period: "+p; },
+      supportHead:function(cls,subj,p){ return "Class: "+cls+" — Subject: "+subj+" — Period or unit: "+p; },
       ruleNote:"Automatic grouping rule: remediation for whoever has not reached the mastery threshold in two or more minimum criteria, support for whoever has not reached it in one criterion, and enrichment for whoever reached mastery in all minimum criteria. When a criterion is split into sub-criteria, mastery is calculated at the whole-criterion level from the sum of its sub-criteria. Each group has a two-page worksheet, each page with its own header and its suggested exercises based on its pupils' difficulties in each criterion, with a writing space in front of each exercise (sections 6 to 11).",
-      greeting:"With greetings from your colleague, teacher Jamal Chtioui — Bourguiba Primary School, Ksour Essef",
-      signatureAria:"Signature of teacher Jamal Chtioui",
-      classPrefix:"Class: ", periodWord:"Period",
+      greeting:"With greetings from your colleague, teacher chtioui jamel — Bourguiba Primary School, Ksour Essef",
+      signatureAria:"Signature of teacher chtioui jamel",
+      classPrefix:"Class: ", periodWord:"Period or unit",
       printFilePrefix:"Print - ", csvFilePrefix:"Summary table - ",
       printNote:"If the print window does not open automatically, print from your browser and choose “Save as PDF”.",
       pdfPreparing:"Preparing PDF file...",
@@ -1737,7 +1847,8 @@
     "shapes":'<path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198 0l3.74 5.921A.7.7 0 0 1 15.7 10Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/>',
     "pencil":'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
     "chevron-right":'<path d="m9 18 6-6-6-6"/>',
-    "chevron-left":'<path d="m15 18-6-6 6-6"/>'
+    "chevron-left":'<path d="m15 18-6-6 6-6"/>',
+    "x":'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
   };
   function icon(name){
     return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
@@ -2045,6 +2156,12 @@
   }
   function subjectLabel(){
     return SUBJECTS[state.subjectKey] ? subjectLabelFor(state.subjectKey) : "";
+  }
+  /* رقم الفترة أو الوحدة يُكتب كتابة حرة في خانته، ولا يُختار من قائمة،
+     ويبقى كما كتبه المربي عند تغيير المادة أو اللغة */
+  function periodValue(){
+    var v = $("f-period") ? $("f-period").value.trim() : "";
+    return v || "......";
   }
   function loadSubject(key){
     state.subjectKey = key;
@@ -3068,7 +3185,7 @@
         : '<span style="color:var(--muted)">'+t("grpNone")+'</span>';
     }
     fill("grp-treat", treat); fill("grp-help", help); fill("grp-enrich", enrich);
-    $("support-head").textContent = t("supportHead")($("f-class").value.trim() || "......", subjectLabel(), $("f-period").value);
+    $("support-head").textContent = t("supportHead")($("f-class").value.trim() || "......", subjectLabel(), periodValue());
   }
 
 
@@ -3298,7 +3415,7 @@
         + '<div class="ex-members-head"><span class="ex-members-label">' + icon("users")
         + esc(t("exMembers")) + ' <strong class="math">(' + members.length + ')</strong></span>'
         + '<span class="ex-meta">' + esc(t("supportHead")(
-            $("f-class").value.trim() || "......", subjectLabel(), $("f-period").value)) + '</span></div>'
+            $("f-class").value.trim() || "......", subjectLabel(), periodValue())) + '</span></div>'
         + '<p>' + (members.length
             ? esc(members.map(function(m){ return m.name; }).join(" – "))
             : esc(t("grpNone"))) + '</p></div>';
@@ -3689,7 +3806,7 @@
     ].join("\n");
     var title = sheetTitle(target) + " — " + subjectLabel()
       + ($("f-class").value.trim() ? " — " + $("f-class").value.trim() : "")
-      + " — " + t("periodWord") + " " + $("f-period").value;
+      + " — " + t("periodWord") + " " + periodValue();
     return "<!doctype html>\n<html lang=\"" + LANG + "\" dir=\"" + (LANG === "ar" ? "rtl" : "ltr") + "\">\n<head>\n"
       + "<meta charset=\"utf-8\" />\n"
       + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
@@ -3885,7 +4002,7 @@
       var blob = new Blob([html], {type:"text/html;charset=utf-8"});
       var name = t("printFilePrefix") + sheetTitle(target) + " - " + subjectLabel()
         + ($("f-class").value.trim() ? " - " + $("f-class").value.trim() : "")
-        + " - " + t("periodWord") + " " + $("f-period").value;
+        + " - " + t("periodWord") + " " + periodValue();
       showDownloadLink(blob, name.replace(/[\\/:*?"<>|]/g, "-") + ".html", t("downloadPrintFile"), false);
     } catch (err) {
       $("print-bar-status").textContent = t("fileFailed");
@@ -3898,7 +4015,7 @@
   function pdfFileName(target){
     var name = sheetTitle(target) + " - " + subjectLabel()
       + ($("f-class").value.trim() ? " - " + $("f-class").value.trim() : "")
-      + " - " + t("periodWord") + " " + $("f-period").value;
+      + " - " + t("periodWord") + " " + periodValue();
     return name.replace(/[\\/:*?"<>|]/g, "-") + ".pdf";
   }
   /* الإطار الزخرفي في ملف PDF: يُرسم بخطوط حادة فوق كل صفحة
@@ -4111,7 +4228,7 @@
     $("bar-subject").innerHTML = icon(subjectIcon(state.subjectKey)) + '<span>' + esc(t("barSubject")(subjectLabel())) + '</span>';
     var cls = $("f-class").value.trim();
     $("bar-title").innerHTML = icon("clipboard-list") + '<span>' + esc(t("sec2Title") + (cls ? " — " + cls : "")) + '</span>';
-    $("bar-period").innerHTML = icon("clock") + '<span>' + esc(t("barPeriod")($("f-period").value)) + '</span>';
+    $("bar-period").innerHTML = icon("clock") + '<span>' + esc(t("barPeriod")(periodValue())) + '</span>';
     $("foot-school").textContent = t("yearLabel") + " " + yearValue();
     renderPrintHeads();
   }
@@ -4140,6 +4257,7 @@
         coverTitle.setAttribute("tabindex", "-1");
         coverTitle.focus({preventScroll:true});
       }
+      showCoverNote();
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){ done(); return; }
     welcomeEl.classList.add("leaving");
@@ -4151,6 +4269,41 @@
     });
   });
   if ($("welcome-title")) $("welcome-title").focus({preventScroll:true});
+  /* النافذة الجانبية بعد الدخول: تُعلم الزميل المعلم أنه يستطيع
+     تغيير اسم المدرسة واسم المربي والقسم بالنقر على الاسم نفسه
+     في الغلاف. تظهر بعد اختفاء صفحة الترحاب بقليل، والنقر على
+     أحد أسطرها يغلقها وينقله إلى الخانة نفسها مع تحديد اسمها
+     الحالي ليكتب الاسم الجديد مباشرة، وتُغلق أيضا بزر الإغلاق
+     أو بزر «حسناً، فهمت» أو بمفتاح Escape */
+  var coverNoteEl = $("cover-note");
+  function showCoverNote(){
+    if (!coverNoteEl) return;
+    setTimeout(function(){
+      coverNoteEl.hidden = false;
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){ coverNoteEl.classList.add("show"); });
+      });
+    }, 450);
+  }
+  function hideCoverNote(){
+    if (!coverNoteEl) return;
+    coverNoteEl.classList.remove("show");
+    coverNoteEl.hidden = true;
+  }
+  if (coverNoteEl){
+    $("cover-note-close").addEventListener("click", hideCoverNote);
+    $("cover-note-ok").addEventListener("click", hideCoverNote);
+    Array.prototype.forEach.call(coverNoteEl.querySelectorAll("[data-focus-field]"), function(row){
+      row.addEventListener("click", function(){
+        var field = $(row.getAttribute("data-focus-field"));
+        hideCoverNote();
+        if (field){ field.focus(); field.select(); }
+      });
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && !coverNoteEl.hidden) hideCoverNote();
+    });
+  }
   /* اختيار لغة الدفتر منذ البداية: الأزرار الثلاثية في أول
      الصفحة وقائمة اللغة في شريط الضبط، وكلاهما يحوّل الدفتر
      بأكمله إلى اللغة المختارة وتبقى ثابتة مع تغيير المادة */
@@ -4246,7 +4399,7 @@
     /* نفس حجب التنزيل داخل الإطار: يُنزَّل بتنقّل الصفحة الكاملة */
     if (inFrame) a.setAttribute("target", "_top");
     var cls = $("f-class").value.trim();
-    a.download = t("csvFilePrefix") + subjectLabel() + (cls ? " - " + cls : "") + " - " + t("periodWord") + " " + $("f-period").value + ".csv";
+    a.download = t("csvFilePrefix") + subjectLabel() + (cls ? " - " + cls : "") + " - " + t("periodWord") + " " + periodValue() + ".csv";
     document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
   });
