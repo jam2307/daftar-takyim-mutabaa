@@ -121,6 +121,11 @@
   }
   .field label{display:block;font-weight:800;color:var(--navy);margin-bottom:4px;font-size:.95rem}
   .field input,.field select{width:100%}
+  /* منتقي نوع الفترة في الغلاف: زرّان «فترة» / «وحدة»،
+     والمحدد منهما بخلفية كحلية واضحة */
+  .period-kind{display:flex;gap:8px;margin-top:8px}
+  .period-kind .pk-btn{flex:1;background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+  .period-kind .pk-btn.active{background:var(--navy);color:#fff}
   /* ---------- toolbar / nav ---------- */
   .toolbar{position:sticky;top:0;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;margin:16px 0 6px}
   .toolbar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
@@ -351,75 +356,7 @@
   footer.sign .foot-ico{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
     background:var(--sky);color:var(--navy);margin-bottom:10px;position:relative}
   footer.sign .foot-ico .ico{width:24px;height:24px}
-  /* ---------- التمارين المقترحة: ورقة عمل من صفحتين لكل مجموعة ----------
-     لكل مجموعة (العلاج، الدعم، الإثراء) صفحتا ورقة عمل، لكل صفحة
-     قسم مستقل بترويسته الخاصة عند الطباعة وفي ملف PDF وزر تنزيل PDF
-     خاص بها، وتوزَّع تمارين المجموعة على صفحتيها مع
-     مساحة كتابة مسطّرة أمام كل تمرين يكتب فيها التلميذ جوابه */
-  .ex-sheet{border-top:5px solid var(--line)}
-  .ex-sheet.treat{border-top-color:var(--red)}
-  .ex-sheet.help{border-top-color:var(--amber)}
-  .ex-sheet.enrich{border-top-color:var(--green)}
-  .sec-ico.c6{background:linear-gradient(140deg,#b4234d,#e05260)}
-  .sec-ico.c7{background:linear-gradient(140deg,#b45309,#f59e0b)}
-  .sec-ico.c8{background:linear-gradient(140deg,#0a7a45,#22b573)}
-  .ex-members{border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--zebra);margin-bottom:16px}
-  .ex-members-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
-  .ex-members-label{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-family:"Cairo","Tajawal",sans-serif}
-  .ex-sheet.treat .ex-members-label{color:var(--red)}
-  .ex-sheet.help .ex-members-label{color:var(--amber)}
-  .ex-sheet.enrich .ex-members-label{color:var(--green)}
-  .ex-meta{color:var(--muted);font-size:.9rem;font-weight:700}
-  .ex-members p{margin:6px 0 0;line-height:1.95;font-weight:600}
-  .ex-desc{color:var(--muted);margin:0 0 14px}
-  .ex-empty{display:flex;gap:12px;align-items:flex-start;border:1.5px dashed var(--line);border-radius:12px;padding:16px;background:var(--zebra);color:var(--muted);font-weight:700}
-  .ex-empty .ico{width:26px;height:26px;flex:none;color:var(--amber)}
-  .ex-empty.ok .ico{color:var(--green)}
-  .ex-empty p{margin:0}
-  .ex-grid{display:grid;grid-template-columns:1fr;gap:14px}
-  @media (min-width:1080px){ .ex-grid{grid-template-columns:1fr 1fr} }
-  .ex-card{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--zebra)}
-  .ex-card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .ex-tag{display:inline-flex;align-items:center;gap:6px;font-family:"Cairo",sans-serif;font-weight:900;color:#fff;
-    background:linear-gradient(140deg,#1f6fb4,#00a3dd);border-radius:999px;padding:3px 14px;font-size:1.02rem}
-  .ex-sheet.treat .ex-tag{background:linear-gradient(140deg,#b4234d,#e05260)}
-  .ex-sheet.help .ex-tag{background:linear-gradient(140deg,#b45309,#d97706)}
-  .ex-sheet.enrich .ex-tag{background:linear-gradient(140deg,#0a7a45,#22b573)}
-  .ex-type{font-weight:800;color:var(--muted);font-size:.9rem}
-  .ex-count{margin-inline-start:auto;font-weight:900;color:var(--red)}
-  .ex-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 6px;direction:inherit}
-  .ex-bar>i{display:block;height:100%;background:var(--red)}
-  .ex-bar.mid>i{background:var(--amber)}
-  .ex-bar.low>i{background:var(--blue)}
-  .ex-names{display:flex;gap:7px;align-items:flex-start;color:var(--muted);font-size:.93rem;line-height:1.8;margin:0 0 10px}
-  .ex-names .ico{margin-top:5px;color:var(--blue)}
-  .ex-one label{display:flex;align-items:center;gap:7px;font-weight:900;margin-bottom:5px}
-  .ex-sheet.treat .ex-one label{color:var(--red)}
-  .ex-sheet.help .ex-one label{color:var(--amber)}
-  .ex-sheet.enrich .ex-one label{color:var(--green)}
-  .ex-one textarea{width:100%;min-height:92px;resize:vertical;line-height:1.75}
-  .ex-card-foot{display:flex;justify-content:flex-end;margin-top:8px}
-  .ex-reset{font-size:.85rem;padding:3px 12px;min-height:2rem}
-  /* ورقة العمل: سطر الاسم واللقب والتاريخ، ومساحة كتابة مسطّرة */
-  .sec-title .ex-page{color:var(--muted);font-size:1.02rem;font-weight:800}
-  .ws-name{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;font-weight:800}
-  .ws-name-field{display:flex;align-items:flex-end;gap:8px;flex:2;min-width:min(260px,100%)}
-  .ws-name-field.date{flex:1;min-width:min(170px,100%)}
-  .ws-name-label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--navy2)}
-  .ws-name-label .ico{color:var(--blue)}
-  .ws-line{flex:1;border-bottom:2px dotted var(--muted);height:1.35em;min-width:60px}
-  .ws-write{margin-top:10px}
-  .ws-write-label{display:flex;align-items:center;gap:7px;font-weight:800;color:var(--muted);font-size:.9rem;margin-bottom:4px}
-  .ws-write-label .ico{color:var(--blue)}
-  .ws-lines{border:1.5px solid var(--line);border-radius:10px;background-color:var(--input-bg);
-    background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,rgba(31,73,125,.38) 33px,rgba(31,73,125,.38) 34px)}
-  .ws-lines.l2{height:68px}.ws-lines.l4{height:136px}.ws-lines.l6{height:204px}
-  .ws-lines.l10{height:340px}.ws-lines.l14{height:476px}
-  .ws-extra{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--zebra)}
-  .ws-extra h3{margin:0 0 10px;display:flex;align-items:center;gap:8px;font-size:1.05rem;color:var(--navy2)}
-  .ws-extra h3 .ico{color:var(--blue)}
   @media (max-width:760px){
-    .ex-count{margin-inline-start:0}
     .cover-badge{width:54px;height:54px}
     .cover-badge .ico{width:28px;height:28px}
   }
@@ -475,15 +412,17 @@
      (بين حافة الصفحة والمحتوى) فلا يضيّق على الجداول ولا على
      مساحات الكتابة ولا يغيّر الترويسات */
   .print-frame{display:none}
-  /* ترويسة كل ورقة عدا الغلاف، ولا شيء غيرها: اسم المعلم يمينا،
-     عنوان الورقة في الوسط، اسم المدرسة يسارا. والقسم في وسط التذييل.
+  /* ترويسة كل ورقة عدا الغلاف: اسم المعلم يمينا،
+     عنوان الورقة في الوسط، اسم المدرسة يسارا وتحتها سطر الفترة أو الوحدة
+     المختارة. والقسم في وسط التذييل.
      خلفية واحدة موحّدة تمتد عبر الأقسام الثلاثة، ويفصل بينها خطان عموديان */
   .print-head{grid-template-columns:1fr 1.5fr 1fr;gap:0;align-items:stretch;margin-bottom:14px;font-size:.95rem;
     background:linear-gradient(90deg,#d7eaf9 0%,#eef6fd 50%,#d7eaf9 100%);
     border:1.5px solid #1f497d;border-radius:10px;overflow:hidden}
   .print-head>div{display:flex;align-items:center;min-width:0;padding:10px 14px}
   .print-head .ph-right{justify-content:flex-start;text-align:start}
-  .print-head .ph-left{justify-content:flex-end;text-align:end}
+  .print-head .ph-left{flex-direction:column;align-items:flex-end;justify-content:center;text-align:end;gap:1px}
+  .print-head .ph-period{font-size:.85em;font-weight:700;color:#002060}
   .print-head .ph-main{font-family:"Cairo",sans-serif;font-weight:900;font-size:1.08rem;color:#002060;line-height:1.35}
   .print-head .ph-center{justify-content:center;text-align:center;
     border-inline-start:1.5px solid #1f497d;border-inline-end:1.5px solid #1f497d}
@@ -535,23 +474,12 @@
   body.printing #sec-criteria,body.printing .summary,body.printing .title-bar{display:none!important}
   body.printing .print-head{display:grid}
   body.printing .print-foot{display:grid}
-  /* ورقة العمل المطبوعة للتلميذ: التعليلات والنسب وأسماء المتعثرين
-     في كل معيار تبقى على الشاشة للمربي ولا تظهر في المعاينة ولا
-     في الطباعة ولا في ملف PDF */
-  body.printing .ex-desc,body.printing .ex-bar,body.printing .ex-names,
-  body.printing .ex-count{display:none!important}
   body.printing input,body.printing select,body.printing textarea{border:none!important;background:transparent!important;appearance:none;-webkit-appearance:none}
   body.printing[data-print-target="sec-table"] section.card:not(#sec-table),
   body.printing[data-print-target="sec-chart"] section.card:not(#sec-chart),
   body.printing[data-print-target="sec-names"] section.card:not(#sec-names),
   body.printing[data-print-target="sec-errors"] section.card:not(#sec-errors),
-  body.printing[data-print-target="sec-support"] section.card:not(#sec-support),
-  body.printing[data-print-target="sec-ex-treat-1"] section.card:not(#sec-ex-treat-1),
-  body.printing[data-print-target="sec-ex-treat-2"] section.card:not(#sec-ex-treat-2),
-  body.printing[data-print-target="sec-ex-help-1"] section.card:not(#sec-ex-help-1),
-  body.printing[data-print-target="sec-ex-help-2"] section.card:not(#sec-ex-help-2),
-  body.printing[data-print-target="sec-ex-enrich-1"] section.card:not(#sec-ex-enrich-1),
-  body.printing[data-print-target="sec-ex-enrich-2"] section.card:not(#sec-ex-enrich-2){display:none!important}
+  body.printing[data-print-target="sec-support"] section.card:not(#sec-support){display:none!important}
   /* الغلاف على الشاشة فقط ولا ينزل مع الملف إطلاقا، لا عند تنزيل
      الدفتر كاملا ولا عند تنزيل ورقة واحدة: يبدأ الملف بالجدول المحوصل */
   body.printing .cover{display:none!important}
@@ -587,13 +515,7 @@
     body[data-print-target="sec-chart"] section.card:not(#sec-chart),
     body[data-print-target="sec-names"] section.card:not(#sec-names),
     body[data-print-target="sec-errors"] section.card:not(#sec-errors),
-    body[data-print-target="sec-support"] section.card:not(#sec-support),
-    body[data-print-target="sec-ex-treat-1"] section.card:not(#sec-ex-treat-1),
-    body[data-print-target="sec-ex-treat-2"] section.card:not(#sec-ex-treat-2),
-    body[data-print-target="sec-ex-help-1"] section.card:not(#sec-ex-help-1),
-    body[data-print-target="sec-ex-help-2"] section.card:not(#sec-ex-help-2),
-    body[data-print-target="sec-ex-enrich-1"] section.card:not(#sec-ex-enrich-1),
-    body[data-print-target="sec-ex-enrich-2"] section.card:not(#sec-ex-enrich-2){display:none!important}
+    body[data-print-target="sec-support"] section.card:not(#sec-support){display:none!important}
     .print-head{display:grid}
     .print-foot{display:grid}
     /* الإطار الزخرفي: ثابت فيتكرر حول كل صفحة مطبوعة.
@@ -651,7 +573,7 @@
     table.errors textarea{min-height:86px}
     .print-head,table.grades thead th,table.errors thead th,
     .crit-row .tag,.sub-row .tag,td.subtotal,.bar>i,.sec-title .num,
-    .support-box,.ex-card,.ex-tag,.ex-bar>i,.ex-members,.ws-lines,
+    .support-box,
     .chart-panel,.chart-fill,.chart-track{
       -webkit-print-color-adjust:exact;print-color-adjust:exact}
     /* الرسم البياني يُطبع مع النتائج بترويسته، واسما المعيار
@@ -659,23 +581,6 @@
     .chart-lbl .cname{display:block}
     .chart-track{height:205px}
     .chart-panel{background:#fff;break-inside:avoid}
-    /* كل صفحة ورقة عمل في صفحة مستقلة بترويستها، وبطاقة في كل سطر،
-       مضغوطة حتى تبقى الصفحة الواحدة في ورقة A4 واحدة */
-    .ex-grid{grid-template-columns:1fr;gap:10px}
-    .ex-card{break-inside:avoid;background:#fff;padding:10px 12px}
-    .ex-members{padding:8px 12px;margin-bottom:10px}
-    .ex-members p{margin-top:2px;line-height:1.7}
-    .ws-name{margin-bottom:8px}
-    .ex-desc,.ex-bar,.ex-names,.ex-count{display:none!important}
-    .ex-one label{margin-bottom:3px}
-    .ex-one textarea{min-height:0;line-height:1.6}
-    .ws-write{margin-top:6px}
-    .ws-lines{background-color:#fff;
-      background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 29px,rgba(31,73,125,.42) 29px,rgba(31,73,125,.42) 30px)}
-    .ws-lines.l2{height:60px}.ws-lines.l4{height:120px}.ws-lines.l6{height:180px}
-    .ws-lines.l10{height:300px}.ws-lines.l14{height:420px}
-    .ws-extra{background:#fff;padding:10px 12px;break-inside:avoid}
-    .ex-reset{display:none!important}
     /* عرض الورقة المطبوعة أقل من 760px فينطبق تنسيق الهاتف؛ نعيد الجداول
        والترويسة إلى شكلها الجدولي الكامل عند الطباعة مهما كان الجهاز */
     .print-head{grid-template-columns:1fr 1.5fr 1fr;text-align:initial}
@@ -746,25 +651,6 @@
   .pdf-stage table.errors thead th:nth-child(1){width:13%}
   .pdf-stage table.errors thead th:nth-child(2){width:30%}
   .pdf-stage table.errors thead th:nth-child(3){width:57%}
-  /* صفحات أوراق العمل في ملف PDF: كل صفحة ورقة مستقلة بترويستها،
-     وبطاقة في كل سطر، مضغوطة حتى تبقى في صفحة A4 واحدة */
-  .pdf-stage .ex-grid{grid-template-columns:1fr;gap:10px}
-  .pdf-stage .ex-card{background:#fff;padding:10px 12px}
-  .pdf-stage .ex-members{padding:8px 12px;margin-bottom:10px}
-  .pdf-stage .ex-members p{margin-top:2px;line-height:1.7}
-  .pdf-stage .ws-name{margin-bottom:8px}
-  .pdf-stage .ex-desc,.pdf-stage .ex-bar,.pdf-stage .ex-names,
-  .pdf-stage .ex-count{display:none!important}
-  .pdf-stage .ex-one label{margin-bottom:3px}
-  .pdf-stage .ex-card .print-area{min-height:0;line-height:1.6}
-  .pdf-stage .ws-write{margin-top:6px}
-  .pdf-stage .ws-lines{background-color:#fff;
-    background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 29px,rgba(31,73,125,.42) 29px,rgba(31,73,125,.42) 30px)}
-  .pdf-stage .ws-lines.l2{height:60px}.pdf-stage .ws-lines.l4{height:120px}
-  .pdf-stage .ws-lines.l6{height:180px}.pdf-stage .ws-lines.l10{height:300px}
-  .pdf-stage .ws-lines.l14{height:420px}
-  .pdf-stage .ws-extra{background:#fff;padding:10px 12px}
-  .pdf-stage .ex-reset{display:none!important}
   /* اختيار لغة الدفتر منذ البداية: أول ما يظهر قبل الغلاف،
      أزرار ثلاثية بأسماء اللغات بلغاتها نفسها */
   .lang-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);
@@ -960,6 +846,38 @@
   @media print{
     .cover-note{display:none!important}
   }
+  /* ---------- نافذة النصائح والإرشادات: على الجانب المقابل
+     لنافذة الغلاف (الغلاف على inset-inline-end، وهذه على
+     inset-inline-start)، للشاشة فقط ولا تظهر في الطباعة أو PDF */
+  .tips-panel{position:fixed;z-index:70;inset-inline-start:18px;bottom:18px;width:min(360px,calc(100vw - 24px));max-height:min(78vh,640px);overflow:auto;background:var(--navy);color:#eaf3fb;border:1.5px solid #e9c766;border-radius:16px;box-shadow:0 18px 44px rgba(0,20,60,.35);padding:16px 18px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+  html[dir="rtl"] .tips-panel{transform:translateX(28px)}
+  html[dir="ltr"] .tips-panel{transform:translateX(-28px)}
+  .tips-panel.show{opacity:1;pointer-events:auto}
+  html[dir] .tips-panel.show{transform:none}
+  .tips-panel[hidden]{display:none}
+  @media (prefers-reduced-motion: reduce){ .tips-panel{transition:none} html[dir] .tips-panel{transform:none} }
+  .tips-panel-head{display:flex;align-items:center;gap:10px}
+  .tips-panel-ico{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);border:1.5px solid #e9c766}
+  .tips-panel-ico .ico{width:21px;height:21px;color:#ffd94d}
+  .tips-panel-title{margin:0;flex:1;min-width:0;font-family:"Cairo","Tajawal",sans-serif;font-size:1.08rem;font-weight:900;color:#fff}
+  .tips-panel-close{flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .tips-panel-close:hover{background:rgba(255,255,255,.14);border-color:#e9c766}
+  .tips-panel-close:focus-visible{outline:3px solid #ffd94d;outline-offset:2px}
+  .tips-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:13px}
+  .tips-list li{display:flex;gap:10px;align-items:flex-start}
+  .tips-list .ico-slot{flex:none;margin-top:3px}
+  .tips-list .ico{color:#ffd94d;width:1.2em;height:1.2em}
+  .tips-list h3{margin:0;font-size:.98rem;font-weight:800;color:#fff}
+  .tips-list p{margin:2px 0 0;font-size:.92rem;font-weight:600;line-height:1.7;color:#d5e6f5}
+  @media (max-width:760px){
+    .tips-panel{inset-inline:12px;width:auto;
+      bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      padding:14px 15px 13px}
+  }
+  body.printing .tips-panel{display:none!important}
+  @media print{
+    .tips-panel{display:none!important}
+  }
 </style>
 </head>
 <body class="welcome-open">
@@ -1054,6 +972,23 @@
   <button type="button" class="cover-note-ok" id="cover-note-ok" data-i18n="coverNoteOk">حسناً، فهمت</button>
 </aside>
 
+<aside class="tips-panel" id="tips-panel" role="complementary" aria-labelledby="tips-panel-title" hidden>
+  <div class="tips-panel-head">
+    <span class="tips-panel-ico" aria-hidden="true"><span class="ico-slot" data-icon="lightbulb"></span></span>
+    <p class="tips-panel-title" id="tips-panel-title" data-i18n="tipsTitle">نصائح وإرشادات لاستعمال الدفتر</p>
+    <button type="button" class="tips-panel-close" id="tips-panel-close" aria-label="إغلاق النافذة" data-i18n-aria="tipsClose"><span class="ico-slot" data-icon="x"></span></button>
+  </div>
+  <ul class="tips-list">
+    <li><span class="ico-slot" data-icon="pencil"></span><div><h3 data-i18n="tips1Title">إدخال الدرجات</h3><p data-i18n="tips1Body">اكتب الدرجة في كل خانة، واكتب «غ» للغائب. إن تجاوزت الدرجة الحد الأقصى للمعيار يرفضها الدفتر ويعرض خطأ أحمر. البيانات تُحفظ في هذه الجلسة فقط، فنزّل نسخة CSV قبل إغلاق الصفحة.</p></div></li>
+    <li><span class="ico-slot" data-icon="target"></span><div><h3 data-i18n="tips2Title">مستويات التملك</h3><p data-i18n="tips2Body">يُصنَّف كل تلميذ تلقائيا من معايير الحد الأدنى: التملك الأقصى عند العلامة الكاملة، والتملك الأدنى من ثلثي العلامة فأكثر، ودون التملك الأدنى، وانعدام التملك عند الصفر، أو غائب.</p></div></li>
+    <li><span class="ico-slot" data-icon="clock"></span><div><h3 data-i18n="tips3Title">اختيار الفترة أو الوحدة</h3><p data-i18n="tips3Body">انقر على «فترة» أو «وحدة» بجانب خانة الرقم في شريط الضبط، ثم اكتب الرقم. يظهر اختيارك في الشريط وفي ترويسة كل ورقة عند الطباعة.</p></div></li>
+    <li><span class="ico-slot" data-icon="file-down"></span><div><h3 data-i18n="tips4Title">الطباعة وملف PDF وCSV</h3><p data-i18n="tips4Body">زر «تنزيل الدفتر PDF» يجهّز ملفا بكل الأوراق مع معاينة وقارئ صفحات؛ وزر CSV ينزّل الجدول وحده. الغلاف وصفحة الترحاب لا يدخلان الطباعة.</p></div></li>
+    <li><span class="ico-slot" data-icon="chart"></span><div><h3 data-i18n="tips5Title">الرسم البياني</h3><p data-i18n="tips5Body">بعد إدخال الدرجات يظهر رسم بياني بعد الجدول: متوسط التملك لكل معيار، وتوزيع التلاميذ على مستويات التملك الخمسة.</p></div></li>
+    <li><span class="ico-slot" data-icon="users"></span><div><h3 data-i18n="tips6Title">تغيير أسماء الغلاف</h3><p data-i18n="tips6Body">اسم المدرسة واسم المربي والقسم في الغلاف ليست ثابتة: انقر على الاسم نفسه في الغلاف واكتب الاسم الجديد مباشرة.</p></div></li>
+    <li><span class="ico-slot" data-icon="heart"></span><div><h3 data-i18n="tips7Title">مجموعات الدعم والعلاج</h3><p data-i18n="tips7Body">تُصنَّف المجموعات تلقائيا: العلاج لمن لم يبلغ عتبة التملك في معيارين فأكثر من معايير الحد الأدنى، والدعم لمن لم يبلغها في معيار واحد، والإثراء لمن حقق التملك في جميع معايير الحد الأدنى.</p></div></li>
+  </ul>
+</aside>
+
 <div class="wrap">
 
   <!-- اختيار لغة الدفتر منذ البداية: عربية أو فرنسية أو إنجليزية،
@@ -1065,7 +1000,7 @@
       <button type="button" class="lang-btn" data-lang="fr" lang="fr" aria-pressed="false">Français</button>
       <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">English</button>
     </span>
-    <span class="lang-hint" data-i18n="languageHint">اختر لغة الدفتر منذ البداية، فيتغيّر الدفتر بأكمله: الغلاف والجداول وتعيين الأخطاء والدعم والعلاج والتمارين والطباعة وملف PDF.</span>
+    <span class="lang-hint" data-i18n="languageHint">اختر لغة الدفتر منذ البداية، فيتغيّر الدفتر بأكمله: الغلاف والجداول وتعيين الأخطاء والدعم والعلاج والطباعة وملف PDF.</span>
   </div>
 
   <!-- الغلاف -->
@@ -1154,13 +1089,18 @@
         </select>
       </div>
       <div class="field">
-        <label for="f-period"><span class="ico-slot" data-icon="clock"></span><span data-i18n="periodLabel">رقم الفترة أو الوحدة</span></label>
+        <label for="f-period"><span class="ico-slot" data-icon="clock"></span><span id="period-label-text">رقم الفترة</span></label>
         <input id="f-period" type="text" value="3" placeholder="اكتب الرقم هنا" data-i18n-ph="periodPlaceholder" autocomplete="off" />
+        <div class="period-kind" role="group" data-i18n-aria="periodKindAria" aria-label="اختر: فترة أو وحدة">
+          <button type="button" id="btn-kind-period" class="pk-btn active" data-kind="period" data-i18n="periodWordPeriod" aria-pressed="true">فترة</button>
+          <button type="button" id="btn-kind-unit" class="pk-btn" data-kind="unit" data-i18n="periodWordUnit" aria-pressed="false">وحدة</button>
+        </div>
       </div>
       <div class="actions">
         <button type="button" id="btn-print"><span class="ico-slot" data-icon="file-down"></span><span data-i18n="downloadNotebookPdf">تنزيل الدفتر PDF</span></button>
         <button type="button" id="btn-csv" class="ghost"><span class="ico-slot" data-icon="table"></span><span data-i18n="downloadCsv">تنزيل الجدول CSV</span></button>
         <button type="button" id="btn-clear" class="danger"><span class="ico-slot" data-icon="eraser"></span><span class="btn-label" data-i18n="clearScores">مسح الدرجات</span></button>
+        <button type="button" id="btn-tips" class="ghost"><span class="ico-slot" data-icon="lightbulb"></span><span class="btn-label" data-i18n="tipsBtn">نصائح وإرشادات</span></button>
       </div>
     </div>
     <div class="session-note" data-i18n="sessionNote">أسماء مبدئية بألقاب من وحي الخيال (24 اسما، مثل بن عبد الله وبنت محمود) مدرجة للتجربة فقط، فاستبدلها بأسماء تلاميذك، والدرجات فارغة. اختر لغة الدفتر منذ البداية (عربية أو فرنسية أو إنجليزية) فيتغيّر الدفتر بأكمله، ثم اختر المادة فتظهر معاييرها من البرامج الرسمية للدرجة الثالثة، واكتب الدرجات (اكتب «غ» للغائب). تُحفظ البيانات في هذه الجلسة فقط، فنزّل نسخة CSV قبل إغلاق الصفحة.</div>
@@ -1173,9 +1113,6 @@
     <a href="#sec-names"><span class="ico-slot" data-icon="users"></span><span data-i18n="chipNames">قائمة الأسماء</span></a>
     <a href="#sec-errors"><span class="ico-slot" data-icon="search"></span><span data-i18n="chipErrors">تعيين الأخطاء</span></a>
     <a href="#sec-support"><span class="ico-slot" data-icon="heart"></span><span data-i18n="chipSupport">الدعم والعلاج</span></a>
-    <a href="#sec-ex-treat-1"><span class="ico-slot" data-icon="life-buoy"></span><span data-i18n="chipExTreat">تمارين العلاج</span></a>
-    <a href="#sec-ex-help-1"><span class="ico-slot" data-icon="sprout"></span><span data-i18n="chipExHelp">تمارين الدعم</span></a>
-    <a href="#sec-ex-enrich-1"><span class="ico-slot" data-icon="trophy"></span><span data-i18n="chipExEnrich">أنشطة الإثراء</span></a>
   </nav>
 
   <div id="print-bar">
@@ -1222,7 +1159,7 @@
     <div class="title-bar">
       <div id="bar-subject">المادة: الرياضيات</div>
       <div class="mid" id="bar-title">جدول محوصل لنتائج التلاميذ</div>
-      <div id="bar-period">فترة أو وحدة: 3</div>
+      <div id="bar-period">فترة: 3</div>
     </div>
     <div id="score-error" class="score-error no-print" role="alert" aria-live="assertive" hidden><span id="score-error-text"></span><button type="button" id="score-error-close" aria-label="إغلاق رسالة الخطأ" data-i18n-aria="closeErrAria">×</button></div>
     <div class="table-scroll">
@@ -1274,46 +1211,7 @@
       <div class="support-box help"><h3><span class="ico-slot" data-icon="sprout"></span><span data-i18n="grpHelp">مجموعة الدعم</span></h3><p id="grp-help"></p></div>
       <div class="support-box enrich"><h3><span class="ico-slot" data-icon="trophy"></span><span data-i18n="grpEnrich">مجموعة الإثراء / التميز</span></h3><p id="grp-enrich"></p></div>
     </div>
-    <p class="rule-note" data-i18n="ruleNote">قاعدة التصنيف الآلي: العلاج لمن لم يبلغ عتبة التملك في معيارين فأكثر من معايير الحد الأدنى، والدعم لمن لم يبلغها في معيار واحد، والإثراء لمن حقق التملك في جميع معايير الحد الأدنى. وعند تقسيم معيار إلى معايير فرعية يُحتسب التملك على مستوى المعيار كاملا بمجموع معاييره الفرعية. ولكل مجموعة ورقة عمل من صفحتين، لكل صفحة ترويستها الخاصة وتمارينها المقترحة وفق تعثرات تلاميذها في كل معيار مع مساحة كتابة أمام كل تمرين (الأقسام من 6 إلى 11).</p>
-  </section>
-
-  <!-- التمارين المقترحة في شكل أوراق عمل: صفحتان لكل مجموعة،
-       لكل صفحة ترويستها الخاصة وزر تنزيل PDF، وتوزَّع
-       تمارين كل مجموعة على صفحتيها مع مساحة كتابة أمام كل تمرين -->
-  <section class="card ex-sheet treat" id="sec-ex-treat-1">
-    <h2 class="sec-title"><span class="num">6</span><span class="sec-ico c6" aria-hidden="true"><span class="ico-slot" data-icon="life-buoy"></span></span> <span data-i18n="exTreatTitle">تمارين مقترحة — مجموعة العلاج</span> <span class="ex-page" data-i18n="exPage1Of2">— الصفحة 1 من 2</span></h2>
-    <p class="sec-desc" data-i18n="exTreatDesc">ورقة عمل من صفحتين خاصة بمجموعة العلاج وحدها: لكل معيار تعثر فيه تلاميذ هذه المجموعة تمرين علاجي موجّه بخطوات ومساعدة متناقصة، مرتبة من الأكثر تعثرا إلى الأقل وموزعة على الصفحتين، وأمام كل تمرين مساحة كتابة للتلميذ. يمكنك تعديل نص كل تمرين قبل الطباعة، ولكل صفحة ترويستها الخاصة وزر تنزيل PDF، وتظهر الصفحتان أيضا ضمن تنزيل الدفتر كاملا.</p>
-    <div id="exercises-treat-1-box"></div>
-  </section>
-
-  <section class="card ex-sheet treat" id="sec-ex-treat-2">
-    <h2 class="sec-title"><span class="num">7</span><span class="sec-ico c6" aria-hidden="true"><span class="ico-slot" data-icon="life-buoy"></span></span> <span data-i18n="exTreatTitle">تمارين مقترحة — مجموعة العلاج</span> <span class="ex-page" data-i18n="exPage2Of2">— الصفحة 2 من 2</span></h2>
-    <p class="sec-desc" data-i18n="exTreatDesc2">الصفحة الثانية من ورقة عمل مجموعة العلاج: تتمة التمارين العلاجية المقترحة لتلاميذها، وأمام كل تمرين مساحة كتابة للتلميذ. يمكنك تعديل نص كل تمرين قبل الطباعة، ولهذه الصفحة ترويستها الخاصة وزر تنزيل PDF، وتظهر أيضا ضمن تنزيل الدفتر كاملا.</p>
-    <div id="exercises-treat-2-box"></div>
-  </section>
-
-  <section class="card ex-sheet help" id="sec-ex-help-1">
-    <h2 class="sec-title"><span class="num">8</span><span class="sec-ico c7" aria-hidden="true"><span class="ico-slot" data-icon="sprout"></span></span> <span data-i18n="exHelpTitle">تمارين مقترحة — مجموعة الدعم</span> <span class="ex-page" data-i18n="exPage1Of2">— الصفحة 1 من 2</span></h2>
-    <p class="sec-desc" data-i18n="exHelpDesc">ورقة عمل من صفحتين خاصة بمجموعة الدعم وحدها: لكل معيار تعثر فيه تلاميذ هذه المجموعة تمرين دعم للتثبيت باستقلالية أكبر، مرتبة من الأكثر تعثرا إلى الأقل وموزعة على الصفحتين، وأمام كل تمرين مساحة كتابة للتلميذ. يمكنك تعديل نص كل تمرين قبل الطباعة، ولكل صفحة ترويستها الخاصة وزر تنزيل PDF، وتظهر الصفحتان أيضا ضمن تنزيل الدفتر كاملا.</p>
-    <div id="exercises-help-1-box"></div>
-  </section>
-
-  <section class="card ex-sheet help" id="sec-ex-help-2">
-    <h2 class="sec-title"><span class="num">9</span><span class="sec-ico c7" aria-hidden="true"><span class="ico-slot" data-icon="sprout"></span></span> <span data-i18n="exHelpTitle">تمارين مقترحة — مجموعة الدعم</span> <span class="ex-page" data-i18n="exPage2Of2">— الصفحة 2 من 2</span></h2>
-    <p class="sec-desc" data-i18n="exHelpDesc2">الصفحة الثانية من ورقة عمل مجموعة الدعم: تتمة تمارين الدعم المقترحة لتلاميذها، وأمام كل تمرين مساحة كتابة للتلميذ. يمكنك تعديل نص كل تمرين قبل الطباعة، ولهذه الصفحة ترويستها الخاصة وزر تنزيل PDF، وتظهر أيضا ضمن تنزيل الدفتر كاملا.</p>
-    <div id="exercises-help-2-box"></div>
-  </section>
-
-  <section class="card ex-sheet enrich" id="sec-ex-enrich-1">
-    <h2 class="sec-title"><span class="num">10</span><span class="sec-ico c8" aria-hidden="true"><span class="ico-slot" data-icon="trophy"></span></span> <span data-i18n="exEnrichTitle">أنشطة إثراء مقترحة — مجموعة الإثراء / التميز</span> <span class="ex-page" data-i18n="exPage1Of2">— الصفحة 1 من 2</span></h2>
-    <p class="sec-desc" data-i18n="exEnrichDesc">ورقة عمل من صفحتين خاصة بمجموعة الإثراء / التميز وحدها، فيها أنشطة إثراء مقترحة لتلاميذها الذين حققوا التملك في جميع معايير الحد الأدنى، موزعة على الصفحتين، وأمام كل نشاط مساحة كتابة للتلميذ. يمكنك تعديل نص كل نشاط قبل الطباعة، ولكل صفحة ترويستها الخاصة وزر تنزيل PDF، وتظهر الصفحتان أيضا ضمن تنزيل الدفتر كاملا.</p>
-    <div id="exercises-enrich-1-box"></div>
-  </section>
-
-  <section class="card ex-sheet enrich" id="sec-ex-enrich-2">
-    <h2 class="sec-title"><span class="num">11</span><span class="sec-ico c8" aria-hidden="true"><span class="ico-slot" data-icon="trophy"></span></span> <span data-i18n="exEnrichTitle">أنشطة إثراء مقترحة — مجموعة الإثراء / التميز</span> <span class="ex-page" data-i18n="exPage2Of2">— الصفحة 2 من 2</span></h2>
-    <p class="sec-desc" data-i18n="exEnrichDesc2">الصفحة الثانية من ورقة عمل مجموعة الإثراء / التميز: تتمة أنشطة الإثراء المقترحة لتلاميذها، وأمام كل نشاط مساحة كتابة للتلميذ. يمكنك تعديل نص كل نشاط قبل الطباعة، ولهذه الصفحة ترويستها الخاصة وزر تنزيل PDF، وتظهر أيضا ضمن تنزيل الدفتر كاملا.</p>
-    <div id="exercises-enrich-2-box"></div>
+    <p class="rule-note" data-i18n="ruleNote">قاعدة التصنيف الآلي: العلاج لمن لم يبلغ عتبة التملك في معيارين فأكثر من معايير الحد الأدنى، والدعم لمن لم يبلغها في معيار واحد، والإثراء لمن حقق التملك في جميع معايير الحد الأدنى. وعند تقسيم معيار إلى معايير فرعية يُحتسب التملك على مستوى المعيار كاملا بمجموع معاييره الفرعية.</p>
   </section>
 
   <footer class="sign" aria-label="إمضاء المربي جمال الشتيوي" data-i18n-aria="signatureAria">
@@ -1461,35 +1359,29 @@
       coverNoteSchool:"اسم المدرسة", coverNoteTeacher:"اسم المربي", coverNoteClass:"القسم",
       coverNoteHint:"انقر على أحدها للانتقال إليه وكتابة الاسم الجديد.",
       coverNoteOk:"حسناً، فهمت", coverNoteClose:"إغلاق النافذة",
-      languageHint:"اختر لغة الدفتر منذ البداية، فيتغيّر الدفتر بأكمله: الغلاف والجداول وتعيين الأخطاء والدعم والعلاج والتمارين والطباعة وملف PDF.",
-      subjectLabel:"المادة", periodLabel:"رقم الفترة أو الوحدة", periodPlaceholder:"اكتب الرقم هنا",
+      tipsBtn:"نصائح وإرشادات", tipsTitle:"نصائح وإرشادات لاستعمال الدفتر", tipsClose:"إغلاق النافذة",
+      tips1Title:"إدخال الدرجات",
+      tips1Body:"اكتب الدرجة في كل خانة، واكتب «غ» للغائب. إن تجاوزت الدرجة الحد الأقصى للمعيار يرفضها الدفتر ويعرض خطأ أحمر. البيانات تُحفظ في هذه الجلسة فقط، فنزّل نسخة CSV قبل إغلاق الصفحة.",
+      tips2Title:"مستويات التملك",
+      tips2Body:"يُصنَّف كل تلميذ تلقائيا من معايير الحد الأدنى: التملك الأقصى عند العلامة الكاملة، والتملك الأدنى من ثلثي العلامة فأكثر، ودون التملك الأدنى، وانعدام التملك عند الصفر، أو غائب.",
+      tips3Title:"اختيار الفترة أو الوحدة",
+      tips3Body:"انقر على «فترة» أو «وحدة» بجانب خانة الرقم في شريط الضبط، ثم اكتب الرقم. يظهر اختيارك في الشريط وفي ترويسة كل ورقة عند الطباعة.",
+      tips4Title:"الطباعة وملف PDF وCSV",
+      tips4Body:"زر «تنزيل الدفتر PDF» يجهّز ملفا بكل الأوراق مع معاينة وقارئ صفحات؛ وزر CSV ينزّل الجدول وحده. الغلاف وصفحة الترحاب لا يدخلان الطباعة.",
+      tips5Title:"الرسم البياني",
+      tips5Body:"بعد إدخال الدرجات يظهر رسم بياني بعد الجدول: متوسط التملك لكل معيار، وتوزيع التلاميذ على مستويات التملك الخمسة.",
+      tips6Title:"تغيير أسماء الغلاف",
+      tips6Body:"اسم المدرسة واسم المربي والقسم في الغلاف ليست ثابتة: انقر على الاسم نفسه في الغلاف واكتب الاسم الجديد مباشرة.",
+      tips7Title:"مجموعات الدعم والعلاج",
+      tips7Body:"تُصنَّف المجموعات تلقائيا: العلاج لمن لم يبلغ عتبة التملك في معيارين فأكثر من معايير الحد الأدنى، والدعم لمن لم يبلغها في معيار واحد، والإثراء لمن حقق التملك في جميع معايير الحد الأدنى.",
+      languageHint:"اختر لغة الدفتر منذ البداية، فيتغيّر الدفتر بأكمله: الغلاف والجداول وتعيين الأخطاء والدعم والعلاج والطباعة وملف PDF.",
+      subjectLabel:"المادة", periodLabelPeriod:"رقم الفترة", periodLabelUnit:"رقم الوحدة", periodKindAria:"اختر: فترة أو وحدة", periodPlaceholder:"اكتب الرقم هنا",
       downloadNotebookPdf:"تنزيل الدفتر PDF",
       downloadCsv:"تنزيل الجدول CSV", clearScores:"مسح الدرجات",
       confirmClear:"تأكيد مسح الدرجات؟",
       sessionNote:"أسماء مبدئية بألقاب من وحي الخيال (24 اسما، مثل بن عبد الله وبنت محمود) مدرجة للتجربة فقط، فاستبدلها بأسماء تلاميذك، والدرجات فارغة. اختر لغة الدفتر منذ البداية (عربية أو فرنسية أو إنجليزية) فيتغيّر الدفتر بأكمله، ثم اختر المادة فتظهر معاييرها من البرامج الرسمية للدرجة الثالثة، واكتب الدرجات (اكتب «غ» للغائب). تُحفظ البيانات في هذه الجلسة فقط، فنزّل نسخة CSV قبل إغلاق الصفحة.",
       chipCriteria:"ضبط المعايير", chipTable:"الجدول المحوصل", chipChart:"الرسم البياني", chipNames:"قائمة الأسماء",
       chipErrors:"تعيين الأخطاء", chipSupport:"الدعم والعلاج",
-      chipExTreat:"تمارين العلاج", chipExHelp:"تمارين الدعم", chipExEnrich:"أنشطة الإثراء",
-      exTreatTitle:"تمارين مقترحة — مجموعة العلاج",
-      exHelpTitle:"تمارين مقترحة — مجموعة الدعم",
-      exEnrichTitle:"أنشطة إثراء مقترحة — مجموعة الإثراء / التميز",
-      exTreatDesc:"ورقة عمل من صفحتين خاصة بمجموعة العلاج وحدها: لكل معيار تعثر فيه تلاميذ هذه المجموعة تمرين علاجي موجّه بخطوات ومساعدة متناقصة، مرتبة من الأكثر تعثرا إلى الأقل وموزعة على الصفحتين، وأمام كل تمرين مساحة كتابة للتلميذ. يمكنك تعديل نص كل تمرين قبل الطباعة، ولكل صفحة ترويستها الخاصة وزر تنزيل PDF، وتظهر الصفحتان أيضا ضمن تنزيل الدفتر كاملا.",
-      exTreatDesc2:"الصفحة الثانية من ورقة عمل مجموعة العلاج: تتمة التمارين العلاجية المقترحة لتلاميذها، وأمام كل تمرين مساحة كتابة للتلميذ. يمكنك تعديل نص كل تمرين قبل الطباعة، ولهذه الصفحة ترويستها الخاصة وزر تنزيل PDF، وتظهر أيضا ضمن تنزيل الدفتر كاملا.",
-      exHelpDesc:"ورقة عمل من صفحتين خاصة بمجموعة الدعم وحدها: لكل معيار تعثر فيه تلاميذ هذه المجموعة تمرين دعم للتثبيت باستقلالية أكبر، مرتبة من الأكثر تعثرا إلى الأقل وموزعة على الصفحتين، وأمام كل تمرين مساحة كتابة للتلميذ. يمكنك تعديل نص كل تمرين قبل الطباعة، ولكل صفحة ترويستها الخاصة وزر تنزيل PDF، وتظهر الصفحتان أيضا ضمن تنزيل الدفتر كاملا.",
-      exHelpDesc2:"الصفحة الثانية من ورقة عمل مجموعة الدعم: تتمة تمارين الدعم المقترحة لتلاميذها، وأمام كل تمرين مساحة كتابة للتلميذ. يمكنك تعديل نص كل تمرين قبل الطباعة، ولهذه الصفحة ترويستها الخاصة وزر تنزيل PDF، وتظهر أيضا ضمن تنزيل الدفتر كاملا.",
-      exEnrichDesc:"ورقة عمل من صفحتين خاصة بمجموعة الإثراء / التميز وحدها، فيها أنشطة إثراء مقترحة لتلاميذها الذين حققوا التملك في جميع معايير الحد الأدنى، موزعة على الصفحتين، وأمام كل نشاط مساحة كتابة للتلميذ. يمكنك تعديل نص كل نشاط قبل الطباعة، ولكل صفحة ترويستها الخاصة وزر تنزيل PDF، وتظهر الصفحتان أيضا ضمن تنزيل الدفتر كاملا.",
-      exEnrichDesc2:"الصفحة الثانية من ورقة عمل مجموعة الإثراء / التميز: تتمة أنشطة الإثراء المقترحة لتلاميذها، وأمام كل نشاط مساحة كتابة للتلميذ. يمكنك تعديل نص كل نشاط قبل الطباعة، ولهذه الصفحة ترويستها الخاصة وزر تنزيل PDF، وتظهر أيضا ضمن تنزيل الدفتر كاملا.",
-      exPage1Of2:"— الصفحة 1 من 2", exPage2Of2:"— الصفحة 2 من 2",
-      exWriteSpace:"مساحة الكتابة", exExtraWriting:"مساحة إضافية للكتابة",
-      exPupilName:"الاسم واللقب:", exDate:"التاريخ:",
-      exMembers:"تلاميذ المجموعة",
-      exTreat:"تمرين علاجي موجّه", exHelp:"تمرين دعم للتثبيت",
-      exEnrichLabel:"نشاط إثراء مقترح", exReset:"إعادة الاقتراح",
-      exEmptyNoData:"لا تعثرات ظاهرة بعد. أدخل درجات التلاميذ في الجدول المحوصل، فتظهر هنا تمارين هذه المجموعة المقترحة وفق المعايير التي تعثر فيها تلاميذها.",
-      exEmptyGroup:function(grp){ return "لا تلاميذ في " + grp + " بعد وفق الدرجات المدخلة، فلا تمارين مقترحة لها الآن. تتكوّن المجموعة آليا من نتائج التلاميذ في الجدول المحوصل."; },
-      exNoStumbleGroup:"لا تعثرات ظاهرة لدى تلاميذ هذه المجموعة في المعايير المدخلة، فلا تمارين مقترحة لها الآن.",
-      exIntro:function(n){ return n === 1 ? "معيار واحد تعثر فيه تلاميذ هذه المجموعة، وهذا تمرينه المقترح لها:" : n + " معايير تعثر فيها تلاميذ هذه المجموعة، وهذه تمارينها المقترحة لها مرتبة من الأكثر تعثرا إلى الأقل:"; },
-      exConcerned:function(n,entered,p){ return n + " من " + entered + " دون عتبة التملك (" + p + ")"; },
       downloadPdf:"تنزيل ملف PDF", savePdf:"حفظ PDF في الجهاز",
       openPdf:"فتح PDF في صفحة جديدة", openPrintFile:"فتح ملف الطباعة في صفحة جديدة",
       savePrintFile:"حفظ ملف الطباعة في الجهاز", downloadPrintFile:"تنزيل ملف الطباعة",
@@ -1530,7 +1422,7 @@
       addRow:"إضافة صف", delRow:"حذف آخر صف",
       rowCount:function(n){ return "عدد الصفوف: "+n; },
       barSubject:function(label){ return "المادة: "+label; },
-      barPeriod:function(p){ return "فترة أو وحدة: "+p; },
+      barPeriod:function(p){ return periodWordText()+": "+p; },
       absentWord:"غائب", lvlMax:"التملك الأقصى", lvlMin:"التملك الأدنى",
       lvlNone:"انعدام التملك", lvlBelow:"دون التملك الأدنى",
       closeErrAria:"إغلاق رسالة الخطأ",
@@ -1565,11 +1457,11 @@
       errNone:"لا أحد بعد (أو لم تُدخل الدرجات والأسماء).",
       grpTreat:"مجموعة العلاج", grpHelp:"مجموعة الدعم", grpEnrich:"مجموعة الإثراء / التميز",
       grpNone:"لا أحد بعد.",
-      supportHead:function(cls,subj,p){ return "القسم: "+cls+" — المادة: "+subj+" — فترة أو وحدة: "+p; },
-      ruleNote:"قاعدة التصنيف الآلي: العلاج لمن لم يبلغ عتبة التملك في معيارين فأكثر من معايير الحد الأدنى، والدعم لمن لم يبلغها في معيار واحد، والإثراء لمن حقق التملك في جميع معايير الحد الأدنى. وعند تقسيم معيار إلى معايير فرعية يُحتسب التملك على مستوى المعيار كاملا بمجموع معاييره الفرعية. ولكل مجموعة ورقة عمل من صفحتين، لكل صفحة ترويستها الخاصة وتمارينها المقترحة وفق تعثرات تلاميذها في كل معيار مع مساحة كتابة أمام كل تمرين (الأقسام من 6 إلى 11).",
+      supportHead:function(cls,subj,p){ return "القسم: "+cls+" — المادة: "+subj+" — "+periodWordText()+": "+p; },
+      ruleNote:"قاعدة التصنيف الآلي: العلاج لمن لم يبلغ عتبة التملك في معيارين فأكثر من معايير الحد الأدنى، والدعم لمن لم يبلغها في معيار واحد، والإثراء لمن حقق التملك في جميع معايير الحد الأدنى. وعند تقسيم معيار إلى معايير فرعية يُحتسب التملك على مستوى المعيار كاملا بمجموع معاييره الفرعية.",
       greeting:"مع تحيات زميلكم المربي جمال الشتيوي — المدرسة الابتدائية بورقيبة قصور الساف",
       signatureAria:"إمضاء المربي جمال الشتيوي",
-      classPrefix:"القسم: ", periodWord:"فترة أو وحدة",
+      classPrefix:"القسم: ", periodWordPeriod:"فترة", periodWordUnit:"وحدة",
       printFilePrefix:"طباعة - ", csvFilePrefix:"جدول محوصل - ",
       printNote:"إن لم تفتح نافذة الطباعة تلقائيا، اطبع من متصفحك واختر «حفظ بصيغة PDF».",
       pdfPreparing:"جارٍ تجهيز ملف PDF...",
@@ -1592,35 +1484,29 @@
       coverNoteSchool:"Nom de l'école", coverNoteTeacher:"Nom de l'enseignant", coverNoteClass:"La classe",
       coverNoteHint:"Cliquez sur l'un d'eux pour y aller et écrire le nouveau nom.",
       coverNoteOk:"J'ai compris", coverNoteClose:"Fermer la fenêtre",
-      languageHint:"Choisissez la langue du cahier dès le début : tout le cahier change — couverture, tableaux, identification des erreurs, soutien et remédiation, exercices, impression et fichier PDF.",
-      subjectLabel:"Matière", periodLabel:"Numéro de période ou d'unité", periodPlaceholder:"Écrivez le numéro ici",
+      tipsBtn:"Conseils et aide", tipsTitle:"Conseils pour utiliser le cahier", tipsClose:"Fermer la fenêtre",
+      tips1Title:"Saisir les notes",
+      tips1Body:"Écrivez la note dans chaque case, et « غ » pour un absent. Si la note dépasse le maximum du critère, le cahier la refuse et affiche une erreur en rouge. Les données ne sont gardées que pour cette session : téléchargez une copie CSV avant de fermer la page.",
+      tips2Title:"Niveaux de maîtrise",
+      tips2Body:"Chaque élève est classé automatiquement d'après les critères minimaux : maîtrise maximale à la note complète, maîtrise minimale à partir des deux tiers de la note, sous la maîtrise minimale, absence de maîtrise à zéro, ou absent.",
+      tips3Title:"Choisir période ou unité",
+      tips3Body:"Cliquez sur « Période » ou « Unité » à côté de la case du numéro dans la barre de réglages, puis écrivez le numéro. Votre choix apparaît dans la barre et dans l'en-tête de chaque feuille à l'impression.",
+      tips4Title:"Impression, PDF et CSV",
+      tips4Body:"Le bouton « Télécharger le cahier PDF » prépare un fichier avec toutes les feuilles, un aperçu et un lecteur de pages ; le bouton CSV ne télécharge que le tableau. La couverture et la page d'accueil ne sont pas imprimées.",
+      tips5Title:"Le graphique",
+      tips5Body:"Après la saisie des notes, un graphique apparaît après le tableau : la maîtrise moyenne de chaque critère et la répartition des élèves sur les cinq niveaux de maîtrise.",
+      tips6Title:"Changer les noms de la couverture",
+      tips6Body:"Le nom de l'école, le nom de l'enseignant et la classe sur la couverture ne sont pas fixes : cliquez sur le nom lui-même et écrivez le nouveau nom directement.",
+      tips7Title:"Groupes de soutien et de remédiation",
+      tips7Body:"Les groupes sont classés automatiquement : remédiation pour celui qui n'a pas atteint le seuil de maîtrise dans deux critères minimaux ou plus, soutien dans un seul critère, enrichissement pour celui qui a atteint la maîtrise dans tous les critères minimaux.",
+      languageHint:"Choisissez la langue du cahier dès le début : tout le cahier change — couverture, tableaux, identification des erreurs, soutien et remédiation, impression et fichier PDF.",
+      subjectLabel:"Matière", periodLabelPeriod:"Numéro de la période", periodLabelUnit:"Numéro de l'unité", periodKindAria:"Choisir : période ou unité", periodPlaceholder:"Écrivez le numéro ici",
       downloadNotebookPdf:"Télécharger le cahier en PDF",
       downloadCsv:"Télécharger le tableau CSV", clearScores:"Effacer les notes",
       confirmClear:"Confirmer l'effacement des notes ?",
       sessionNote:"Des noms provisoires aux patronymes imaginaires (24 noms, comme Ben Abdallah et Bent Mahmoud) sont insérés à titre d'essai : remplacez-les par les noms de vos élèves ; les notes sont vides. Choisissez d'abord la langue du cahier (arabe, français ou anglais) : tout le cahier change. Choisissez ensuite la matière pour afficher ses critères tirés des programmes officiels du 3e degré, puis saisissez les notes (écrivez « abs » pour un absent). Les données ne sont conservées que pendant cette session : téléchargez une copie CSV avant de fermer la page.",
       chipCriteria:"Critères", chipTable:"Tableau récapitulatif", chipChart:"Graphique", chipNames:"Liste des noms",
       chipErrors:"Repérage des erreurs", chipSupport:"Soutien et remédiation",
-      chipExTreat:"Exercices de remédiation", chipExHelp:"Exercices de soutien", chipExEnrich:"Activités d'enrichissement",
-      exTreatTitle:"Exercices proposés — Groupe de remédiation",
-      exHelpTitle:"Exercices proposés — Groupe de soutien",
-      exEnrichTitle:"Activités d'enrichissement proposées — Groupe d'enrichissement / excellence",
-      exTreatDesc:"Fiche de travail de deux pages réservée au seul groupe de remédiation : pour chaque critère où les élèves de ce groupe ont trébuché, un exercice de remédiation guidé pas à pas avec une aide qui diminue, classés du plus difficile au moins difficile et répartis sur les deux pages, avec un espace pour écrire devant chaque exercice. Vous pouvez modifier le texte de chaque exercice avant l'impression ; chaque page a son propre en-tête et son bouton de téléchargement PDF, et les deux pages figurent aussi dans le téléchargement du cahier entier.",
-      exTreatDesc2:"Deuxième page de la fiche de travail du groupe de remédiation : suite des exercices de remédiation proposés à ses élèves, avec un espace pour écrire devant chaque exercice. Vous pouvez modifier le texte de chaque exercice avant l'impression ; cette page a son propre en-tête et son bouton de téléchargement PDF, et elle figure aussi dans le téléchargement du cahier entier.",
-      exHelpDesc:"Fiche de travail de deux pages réservée au seul groupe de soutien : pour chaque critère où les élèves de ce groupe ont trébuché, un exercice de soutien pour consolider en plus grande autonomie, classés du plus difficile au moins difficile et répartis sur les deux pages, avec un espace pour écrire devant chaque exercice. Vous pouvez modifier le texte de chaque exercice avant l'impression ; chaque page a son propre en-tête et son bouton de téléchargement PDF, et les deux pages figurent aussi dans le téléchargement du cahier entier.",
-      exHelpDesc2:"Deuxième page de la fiche de travail du groupe de soutien : suite des exercices de soutien proposés à ses élèves, avec un espace pour écrire devant chaque exercice. Vous pouvez modifier le texte de chaque exercice avant l'impression ; cette page a son propre en-tête et son bouton de téléchargement PDF, et elle figure aussi dans le téléchargement du cahier entier.",
-      exEnrichDesc:"Fiche de travail de deux pages réservée au seul groupe d'enrichissement / excellence, avec des activités d'enrichissement proposées à ses élèves qui ont atteint la maîtrise dans tous les critères du minimum requis, réparties sur les deux pages, avec un espace pour écrire devant chaque activité. Vous pouvez modifier le texte de chaque activité avant l'impression ; chaque page a son propre en-tête et son bouton de téléchargement PDF, et les deux pages figurent aussi dans le téléchargement du cahier entier.",
-      exEnrichDesc2:"Deuxième page de la fiche de travail du groupe d'enrichissement / excellence : suite des activités d'enrichissement proposées à ses élèves, avec un espace pour écrire devant chaque activité. Vous pouvez modifier le texte de chaque activité avant l'impression ; cette page a son propre en-tête et son bouton de téléchargement PDF, et elle figure aussi dans le téléchargement du cahier entier.",
-      exPage1Of2:"— page 1 sur 2", exPage2Of2:"— page 2 sur 2",
-      exWriteSpace:"Espace pour écrire", exExtraWriting:"Espace supplémentaire pour écrire",
-      exPupilName:"Nom et prénom :", exDate:"Date :",
-      exMembers:"Élèves du groupe",
-      exTreat:"Exercice de remédiation guidé", exHelp:"Exercice de soutien",
-      exEnrichLabel:"Activité d'enrichissement proposée", exReset:"Reproposer",
-      exEmptyNoData:"Aucune difficulté visible pour le moment. Saisissez les notes des élèves dans le tableau récapitulatif : les exercices proposés à ce groupe apparaîtront ici selon les critères où ses élèves ont trébuché.",
-      exEmptyGroup:function(grp){ return "Aucun élève dans le " + grp.charAt(0).toLowerCase() + grp.slice(1) + " pour le moment selon les notes saisies : aucun exercice ne lui est donc proposé. Le groupe se forme automatiquement à partir des résultats du tableau récapitulatif."; },
-      exNoStumbleGroup:"Aucune difficulté visible chez les élèves de ce groupe dans les critères saisis : aucun exercice ne lui est donc proposé pour le moment.",
-      exIntro:function(n){ return n === 1 ? "Un critère où les élèves de ce groupe ont trébuché, voici l'exercice qui lui est proposé :" : n + " critères où les élèves de ce groupe ont trébuché, voici les exercices qui lui sont proposés, du plus difficile au moins difficile :"; },
-      exConcerned:function(n,entered,p){ return n + " sur " + entered + " sous le seuil de maîtrise (" + p + ")"; },
       downloadPdf:"Télécharger le fichier PDF", savePdf:"Enregistrer le PDF sur l'appareil",
       openPdf:"Ouvrir le PDF dans une nouvelle page",
       openPrintFile:"Ouvrir le fichier d'impression dans une nouvelle page",
@@ -1665,7 +1551,7 @@
       addRow:"Ajouter une ligne", delRow:"Supprimer la dernière ligne",
       rowCount:function(n){ return "Nombre de lignes : "+n; },
       barSubject:function(label){ return "Matière : "+label; },
-      barPeriod:function(p){ return "Période ou unité : "+p; },
+      barPeriod:function(p){ return periodWordText()+" : "+p; },
       absentWord:"Absent", lvlMax:"Maîtrise maximale", lvlMin:"Maîtrise minimale",
       lvlNone:"Aucune maîtrise", lvlBelow:"Sous la maîtrise minimale",
       closeErrAria:"Fermer le message d'erreur",
@@ -1701,11 +1587,11 @@
       errNone:"Personne pour le moment (ou notes et noms non encore saisis).",
       grpTreat:"Groupe de remédiation", grpHelp:"Groupe de soutien",
       grpEnrich:"Groupe d'enrichissement / excellence", grpNone:"Personne pour le moment.",
-      supportHead:function(cls,subj,p){ return "Classe : "+cls+" — Matière : "+subj+" — Période ou unité : "+p; },
-      ruleNote:"Règle de classement automatique : la remédiation pour qui n'a pas atteint le seuil de maîtrise dans au moins deux critères du minimum requis, le soutien pour qui ne l'a pas atteint dans un seul critère, et l'enrichissement pour qui a atteint la maîtrise dans tous les critères du minimum requis. Quand un critère est divisé en sous-critères, la maîtrise est calculée au niveau du critère entier, par la somme de ses sous-critères. Chaque groupe a une fiche de travail de deux pages, chaque page avec son propre en-tête et ses exercices proposés selon les difficultés de ses élèves dans chaque critère, avec un espace pour écrire devant chaque exercice (sections 6 à 11).",
+      supportHead:function(cls,subj,p){ return "Classe : "+cls+" — Matière : "+subj+" — "+periodWordText()+" : "+p; },
+      ruleNote:"Règle de classement automatique : la remédiation pour qui n'a pas atteint le seuil de maîtrise dans au moins deux critères du minimum requis, le soutien pour qui ne l'a pas atteint dans un seul critère, et l'enrichissement pour qui a atteint la maîtrise dans tous les critères du minimum requis. Quand un critère est divisé en sous-critères, la maîtrise est calculée au niveau du critère entier, par la somme de ses sous-critères.",
       greeting:"Avec les salutations de votre collègue, l'enseignant chtioui jamel — École primaire Bourguiba, Ksour Essef",
       signatureAria:"Signature de l'enseignant chtioui jamel",
-      classPrefix:"Classe : ", periodWord:"Période ou unité",
+      classPrefix:"Classe : ", periodWordPeriod:"Période", periodWordUnit:"Unité",
       printFilePrefix:"Impression - ", csvFilePrefix:"Tableau récapitulatif - ",
       printNote:"Si la fenêtre d'impression ne s'ouvre pas automatiquement, imprimez depuis votre navigateur et choisissez « Enregistrer au format PDF ».",
       pdfPreparing:"Préparation du fichier PDF...",
@@ -1728,35 +1614,29 @@
       coverNoteSchool:"School name", coverNoteTeacher:"Teacher's name", coverNoteClass:"Class",
       coverNoteHint:"Tap one of them to jump to it and type the new name.",
       coverNoteOk:"Got it", coverNoteClose:"Close this note",
-      languageHint:"Choose the notebook language from the start and the whole notebook changes: cover, tables, error identification, support and remediation, exercises, printing and the PDF file.",
-      subjectLabel:"Subject", periodLabel:"Period or unit number", periodPlaceholder:"Type the number here",
+      tipsBtn:"Tips and guidance", tipsTitle:"Tips for using the notebook", tipsClose:"Close this panel",
+      tips1Title:"Entering scores",
+      tips1Body:"Type the score in each box, and « غ » for an absent pupil. If a score is above the criterion's maximum, the notebook rejects it and shows a red error. Data is kept for this session only, so download a CSV copy before closing the page.",
+      tips2Title:"Mastery levels",
+      tips2Body:"Each pupil is classified automatically from the minimum criteria: maximum mastery at the full mark, minimum mastery from two thirds of the mark, below minimum mastery, no mastery at zero, or absent.",
+      tips3Title:"Choosing period or unit",
+      tips3Body:"Click « Period » or « Unit » next to the number box in the settings bar, then type the number. Your choice appears in the bar and in the header of every sheet when printing.",
+      tips4Title:"Printing, PDF and CSV",
+      tips4Body:"The « Download notebook PDF » button prepares a file with all sheets, a preview and a page reader; the CSV button downloads the table only. The cover and the welcome page are not printed.",
+      tips5Title:"The chart",
+      tips5Body:"After entering scores, a chart appears after the table: the average mastery of each criterion and the distribution of pupils across the five mastery levels.",
+      tips6Title:"Changing the cover names",
+      tips6Body:"The school name, the teacher's name and the class on the cover are not fixed: click the name itself on the cover and type the new name directly.",
+      tips7Title:"Support and remediation groups",
+      tips7Body:"Groups are classified automatically: remediation for a pupil who has not reached the mastery threshold in two or more minimum criteria, support in one criterion, enrichment for a pupil who has reached mastery in all minimum criteria.",
+      languageHint:"Choose the notebook language from the start and the whole notebook changes: cover, tables, error identification, support and remediation, printing and the PDF file.",
+      subjectLabel:"Subject", periodLabelPeriod:"Period number", periodLabelUnit:"Unit number", periodKindAria:"Choose: period or unit", periodPlaceholder:"Type the number here",
       downloadNotebookPdf:"Download notebook PDF",
       downloadCsv:"Download table CSV", clearScores:"Clear scores",
       confirmClear:"Confirm clearing the scores?",
       sessionNote:"Provisional names with imaginary surnames (24 names, such as Ben Abdallah and Bent Mahmoud) are inserted for trial only: replace them with your pupils' names; the scores are empty. Choose the notebook language from the start (Arabic, French or English) and the whole notebook changes, then choose the subject to show its criteria from the official third-level programmes, and enter the scores (write “abs” for an absent pupil). Data is kept only for this session, so download a CSV copy before closing the page.",
       chipCriteria:"Criteria", chipTable:"Summary table", chipChart:"Chart", chipNames:"Names list",
       chipErrors:"Error identification", chipSupport:"Support and remediation",
-      chipExTreat:"Remediation exercises", chipExHelp:"Support exercises", chipExEnrich:"Enrichment activities",
-      exTreatTitle:"Suggested exercises — Remediation group",
-      exHelpTitle:"Suggested exercises — Support group",
-      exEnrichTitle:"Suggested enrichment activities — Enrichment / excellence group",
-      exTreatDesc:"A two-page worksheet for the remediation group alone: for each criterion where this group's pupils stumbled, one guided remediation exercise step by step with fading help, ordered from the most to the least difficulty and spread over the two pages, with a writing space in front of each exercise. You can edit each exercise text before printing; each page has its own header and its own PDF download button, and both pages also appear in the full notebook download.",
-      exTreatDesc2:"Second page of the remediation group's worksheet: the remaining suggested remediation exercises for its pupils, with a writing space in front of each exercise. You can edit each exercise text before printing; this page has its own header and its own PDF download button, and it also appears in the full notebook download.",
-      exHelpDesc:"A two-page worksheet for the support group alone: for each criterion where this group's pupils stumbled, one support exercise to consolidate with greater independence, ordered from the most to the least difficulty and spread over the two pages, with a writing space in front of each exercise. You can edit each exercise text before printing; each page has its own header and its own PDF download button, and both pages also appear in the full notebook download.",
-      exHelpDesc2:"Second page of the support group's worksheet: the remaining suggested support exercises for its pupils, with a writing space in front of each exercise. You can edit each exercise text before printing; this page has its own header and its own PDF download button, and it also appears in the full notebook download.",
-      exEnrichDesc:"A two-page worksheet for the enrichment / excellence group alone, with suggested enrichment activities for its pupils who reached mastery in all minimum criteria, spread over the two pages, with a writing space in front of each activity. You can edit each activity text before printing; each page has its own header and its own PDF download button, and both pages also appear in the full notebook download.",
-      exEnrichDesc2:"Second page of the enrichment / excellence group's worksheet: the remaining suggested enrichment activities for its pupils, with a writing space in front of each activity. You can edit each activity text before printing; this page has its own header and its own PDF download button, and it also appears in the full notebook download.",
-      exPage1Of2:"— page 1 of 2", exPage2Of2:"— page 2 of 2",
-      exWriteSpace:"Writing space", exExtraWriting:"Extra writing space",
-      exPupilName:"Full name:", exDate:"Date:",
-      exMembers:"Group pupils",
-      exTreat:"Guided remediation exercise", exHelp:"Support exercise",
-      exEnrichLabel:"Suggested enrichment activity", exReset:"Suggest again",
-      exEmptyNoData:"No difficulties visible yet. Enter the pupils' scores in the summary table and this group's suggested exercises will appear here, based on the criteria where its pupils stumbled.",
-      exEmptyGroup:function(grp){ return "No pupils in the " + grp.charAt(0).toLowerCase() + grp.slice(1) + " yet from the scores entered, so no exercises are suggested for it now. The group is formed automatically from the summary table results."; },
-      exNoStumbleGroup:"No difficulties visible among this group's pupils in the criteria entered, so no exercises are suggested for it now.",
-      exIntro:function(n){ return n === 1 ? "One criterion where this group's pupils stumbled; here is its suggested exercise for the group:" : n + " criteria where this group's pupils stumbled; here are their suggested exercises for the group, from the most to the least difficulty:"; },
-      exConcerned:function(n,entered,p){ return n + " of " + entered + " below the mastery threshold (" + p + ")"; },
       downloadPdf:"Download PDF file", savePdf:"Save PDF to device",
       openPdf:"Open PDF in a new page",
       openPrintFile:"Open print file in a new page",
@@ -1801,7 +1681,7 @@
       addRow:"Add a row", delRow:"Delete last row",
       rowCount:function(n){ return "Number of rows: "+n; },
       barSubject:function(label){ return "Subject: "+label; },
-      barPeriod:function(p){ return "Period or unit: "+p; },
+      barPeriod:function(p){ return periodWordText()+": "+p; },
       absentWord:"Absent", lvlMax:"Maximum mastery", lvlMin:"Minimum mastery",
       lvlNone:"No mastery", lvlBelow:"Below minimum mastery",
       closeErrAria:"Close error message",
@@ -1837,11 +1717,11 @@
       errNone:"No one yet (or scores and names not entered yet).",
       grpTreat:"Remediation group", grpHelp:"Support group",
       grpEnrich:"Enrichment / excellence group", grpNone:"No one yet.",
-      supportHead:function(cls,subj,p){ return "Class: "+cls+" — Subject: "+subj+" — Period or unit: "+p; },
-      ruleNote:"Automatic grouping rule: remediation for whoever has not reached the mastery threshold in two or more minimum criteria, support for whoever has not reached it in one criterion, and enrichment for whoever reached mastery in all minimum criteria. When a criterion is split into sub-criteria, mastery is calculated at the whole-criterion level from the sum of its sub-criteria. Each group has a two-page worksheet, each page with its own header and its suggested exercises based on its pupils' difficulties in each criterion, with a writing space in front of each exercise (sections 6 to 11).",
+      supportHead:function(cls,subj,p){ return "Class: "+cls+" — Subject: "+subj+" — "+periodWordText()+": "+p; },
+      ruleNote:"Automatic grouping rule: remediation for whoever has not reached the mastery threshold in two or more minimum criteria, support for whoever has not reached it in one criterion, and enrichment for whoever reached mastery in all minimum criteria. When a criterion is split into sub-criteria, mastery is calculated at the whole-criterion level from the sum of its sub-criteria.",
       greeting:"With greetings from your colleague, teacher chtioui jamel — Bourguiba Primary School, Ksour Essef",
       signatureAria:"Signature of teacher chtioui jamel",
-      classPrefix:"Class: ", periodWord:"Period or unit",
+      classPrefix:"Class: ", periodWordPeriod:"Period", periodWordUnit:"Unit",
       printFilePrefix:"Print - ", csvFilePrefix:"Summary table - ",
       printNote:"If the print window does not open automatically, print from your browser and choose “Save as PDF”.",
       pdfPreparing:"Preparing PDF file...",
@@ -1858,9 +1738,9 @@
     var v = I18N[LANG][key];
     return v != null ? v : I18N.ar[key];
   }
-  /* لغة بنك اقتراحات المادة وتمارينها الأصلية: تُستعمل بنوك
+  /* لغة بنك اقتراحات المادة الأصلية: تُستعمل بنوك
      المادة الخاصة فقط إذا وافقت لغة الدفتر المختارة، وإلا ظهرت
-     الاقتراحات والتمارين العامة بلغة الدفتر حتى لا يبقى نص
+     الاقتراحات العامة بلغة الدفتر حتى لا يبقى نص
      بلغة أخرى في الدفتر */
   function langForSubject(key){
     if (key.indexOf("french_") === 0) return "fr";
@@ -2089,7 +1969,7 @@
 
   /* تحويل الدفتر بأكمله إلى اللغة المختارة منذ البداية (عربية أو
      فرنسية أو إنجليزية)، مستقلة عن المادة: الغلاف والجداول
-     والمعايير وتعيين الأخطاء والدعم والعلاج والتمارين والطباعة
+     والمعايير وتعيين الأخطاء والدعم والعلاج والطباعة
      وPDF وCSV، مع بقاء الدرجات والأسماء المعدَّلة كما هي */
   function applyLanguage(lang){
     LANG = lang;
@@ -2129,10 +2009,6 @@
         if (isDefault && next && c.name !== next){
           var oldKey = state.subjectKey + ":" + i + ":" + c.name;
           var newKey = state.subjectKey + ":" + i + ":" + next;
-          if (state.exerciseNotes[oldKey]){
-            state.exerciseNotes[newKey] = state.exerciseNotes[oldKey];
-            delete state.exerciseNotes[oldKey];
-          }
           c.name = next;
         }
       });
@@ -2175,7 +2051,6 @@
     criteria: [],
     rows: [],
     errorNotes: [],
-    exerciseNotes: {}
   };
 
   function $(id){ return document.getElementById(id); }
@@ -2240,6 +2115,22 @@
     var v = $("f-period") ? $("f-period").value.trim() : "";
     return v || "......";
   }
+  /* نوع الفترة: «فترة» أو «وحدة»، يختاره المربي بالنقر في الغلاف،
+     وتتبعه الكلمة في الشريط والترويسة وأسماء ملفات الطباعة وCSV */
+  var periodKind = "period";
+  function periodWordText(){
+    return t(periodKind === "unit" ? "periodWordUnit" : "periodWordPeriod");
+  }
+  /* تحديث زرّي المنتقي وتسمية خانة الرقم في الغلاف */
+  function renderPeriodChoice(){
+    Array.prototype.forEach.call(document.querySelectorAll(".pk-btn"), function(btn){
+      var on = btn.getAttribute("data-kind") === periodKind;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var lab = $("period-label-text");
+    if (lab) lab.textContent = t(periodKind === "unit" ? "periodLabelUnit" : "periodLabelPeriod");
+  }
   function loadSubject(key){
     state.subjectKey = key;
     var critNames = (CRIT_NAMES[key] && CRIT_NAMES[key][LANG]) || null;
@@ -2247,7 +2138,6 @@
       return {name: critNames && critNames[i] != null ? critNames[i] : c.name, max:c.max, type:c.type, subs:[]};
     });
     state.errorNotes = leaves().map(function(){ return ""; });
-    state.exerciseNotes = {};
     syncRowScores();
   }
   function syncRowScores(){
@@ -2649,7 +2539,6 @@
     renderNames();
     renderErrorNames(results);
     renderGroups(results);
-    renderExercises(results);
   }
   function renderSummary(results){
     var cards = leaves().map(function(lf,li){
@@ -3326,442 +3215,10 @@
     $("support-head").textContent = t("supportHead")($("f-class").value.trim() || "......", subjectLabel(), periodValue());
   }
 
-
-  /* ---------- التمارين المقترحة: صفحة مستقلة لكل مجموعة ---------- */
-  /* لكل معيار تمرينان في البنك: علاجي موجّه بخطوات ومساعدة يظهر في
-     صفحة مجموعة العلاج، ودعم للتثبيت باستقلالية أكبر يظهر في صفحة
-     مجموعة الدعم، وأنشطة إثراء في صفحة مجموعة الإثراء. تُقترح فقط
-     للمعايير التي تعثر فيها تلاميذ المجموعة نفسها فعلا، مرتبة من
-     الأكثر تعثرا إلى الأقل، ولكل صفحة ترويستها الخاصة عند الطباعة */
-  var EXERCISES = {
-    math: [
-      {treat:"وضعية قصيرة واحدة: يظلّل التلميذ المعطيات بلون والمطلوب بلون آخر، ثم يرسم مخططا أو جدولا بسيطا ويكتب العملية قبل الحساب. تُعاد الطريقة نفسها في وضعيتين مشابهتين مع تقليل المساعدة تدريجيا.",
-       help:"وضعيتان فيهما معطى زائد أو معطى ناقص: يختار التلميذ المعطيات الملائمة فقط ويعلّل اختياره، ثم يحلّ ويتحقق من ملاءمة الجواب للسؤال."},
-      {treat:"عمليات عمودية (جمع وطرح وضرب وقسمة) بخطوات مكتوبة خطوة خطوة، مع تقدير النتيجة قبل الحساب والتحقق بالعملية العكسية، وتصحيح فوري لكل خطأ في الاحتفاظ أو الاستلاف.",
-       help:"سلسلة قصيرة من الحسابات الذهنية والكتابية في زمن محدد، ثم اكتشاف الخطأ في عملية جاهزة خاطئة وتصويبه مع التعليل."},
-      {treat:"جدول تحويلات مرئي أمامه: تحويلات متدرجة بين صم والمتر والكيلومتر وبين الغرام والكيلوغرام، مع كتابة الوحدة بجانب كل عدد في كل خطوة وعدم حذفها في الجواب.",
-       help:"وضعيات قيس من الحياة اليومية (طول القسم، كتلة محفظة، سعة قارورة): يختار التلميذ الوحدة المناسبة، يقيس أو يقدّر، ثم يحوّل إلى وحدة أخرى ويقارن."},
-      {treat:"رسم مثلث متقايس الضلعين ومستطيل بالمسطرة والكوس والبركار خطوة خطوة، مع تسمية كل خاصية مستعملة (تقايس الأضلاع، تعامد، توازي) وكتابتها بجانب الرسم.",
-       help:"إنشاء شكل هندسي انطلاقا من وصف خاصياته فقط دون نموذج، ثم تبرير كل خطوة بالخاصية المناسبة والتحقق بالقياس."},
-      {treat:"إعادة حل وضعية محلولة بقائمة تحقق: هل قرأت السؤال؟ هل الوحدات صحيحة؟ هل الجواب معقول؟ يعلّم التلميذ كل بند قبل تسليم الحل.",
-       help:"وضعية مركبة من سؤالين مع تقديم الحل في جملة جواب كاملة، ومراجعة ذاتية بقائمة التحقق قبل التسليم."}
-    ],
-    science: [
-      {treat:"ملاحظة صورة أو تجربة بسيطة وملء جدول من عمودين: ماذا ألاحظ؟ ماذا أستنتج؟ مع جمل بداية جاهزة تساعده على الصياغة.",
-       help:"تحليل وضعية جديدة دون مساعدة: تحديد المشكلة، واقتراح فرضية، ووصف تجربة بسيطة للتحقق منها."},
-      {treat:"إكمال جمل تعليل ناقصة بأدوات الربط: لأن...، إذن...، والدليل من التجربة هو...، في ثلاث وضعيات من دروس الفترة.",
-       help:"تعليل إجابة كاملة في وضعية جديدة مع الاستشهاد بملاحظة أو نتيجة تجربة، دون جمل بداية."},
-      {treat:"عبارات علمية خاطئة قصيرة: يحدد التلميذ موضع الخطأ، يعيد كتابة العبارة صحيحة، ويعلّل التصحيح بجملة واحدة.",
-       help:"نص قصير فيه خطآن علميان مخفيان: يكتشفهما التلميذ ويصححهما مع التعليل وربط كل تصحيح بالدرس المناسب."}
-    ],
-    history: [
-      {treat:"سند تاريخي قصير (نص أو صورة): يستخرج التلميذ بجدول موجّه: من؟ متى؟ أين؟ ماذا حدث؟ مع تظليل الإجابات في السند.",
-       help:"سند جديد دون جدول: يلخّص التلميذ الوضعية في ثلاث جمل مرتبة زمنيا ويذكر مصدر كل معلومة."},
-      {treat:"جدول أسباب ونتائج جاهز العناوين: يصنّف التلميذ عناصر معطاة في الخانة المناسبة ثم يربط كل سبب بنتيجته بسهم.",
-       help:"تحليل وضعية تاريخية جديدة: استخراج سببين ونتيجتين من السند وصياغتهما في فقرة قصيرة بأدوات ربط مناسبة."},
-      {treat:"إكمال خط زمني أو جدول ناقص بعناصر معطاة مرتبة جزئيا، ثم قراءته بصوت مرتفع للتحقق من التسلسل.",
-       help:"إنجاز خط زمني أو فقرة منظمة من عناصر مبعثرة يرتبها التلميذ بنفسه ويبرر ترتيبه."},
-      {treat:"إبداء رأي في حدث مدروس بجملة بداية: أرى أن... لأن...، مع مثال واحد من الدرس.",
-       help:"مقارنة موقفين من حدث واحد وتقديم رأي شخصي معلّل بمثالين، مع احترام الرأي المخالف."}
-    ],
-    geography: [
-      {treat:"قراءة خريطة موجّهة: تحديد العنوان والمفتاح والاتجاهات أولا، ثم الإجابة عن أسئلة استخراج مباشرة بتظليل المواضع على الخريطة.",
-       help:"خريطة أو سند جديد: استخراج معلومات ومقارنة بين منطقتين في جدول من إنشاء التلميذ."},
-      {treat:"جدول مقارنة جاهز (الموقع، المناخ، النشاط): يملؤه التلميذ من سندات الدرس ثم يكتب جملة تربط بين عنصرين.",
-       help:"تحليل علاقة بين الموقع والنشاط الاقتصادي في منطقة جديدة، مع تعليل مدعوم بمعطيين من السند."},
-      {treat:"إكمال خريطة صمّاء بعناصر معطاة (أسماء، رموز، مفتاح) باستعمال ألوان متفق عليها.",
-       help:"رسم خريطة مبسطة أو مخطط لمنطقة مدروسة من الذاكرة، مع عنوان ومفتاح واتجاه الشمال."},
-      {treat:"مشكل بيئي محلي بسيط: يقترح التلميذ حلا واحدا قابلا للتطبيق في المدرسة أو الحي ويعلّله.",
-       help:"اقتراح حلين لمشكل جغرافي مدروس مع ذكر فائدة كل حل وحدوده."}
-    ],
-    civic: [
-      {treat:"وضعية من الحياة المدرسية: يحدد التلميذ بجدول موجّه الحق والواجب والسلوك المناسب في كل موقف.",
-       help:"وضعية جديدة دون جدول: تحديد الحقوق والواجبات واقتراح التصرف السليم مع التعليل."},
-      {treat:"تصنيف بطاقات سلوكات في عمودين: سلوك مواطني وسلوك غير مواطني، مع تعليل شفوي لكل بطاقة.",
-       help:"تحليل وضعية فيها سلوكان متعارضان: بيان أثر كل سلوك على الفرد والمجموعة."},
-      {treat:"تقييم موقفين معطيين بجمل بداية: هذا الموقف صائب لأن...، وهذا الموقف خاطئ لأن...، بالرجوع إلى قيم الدرس.",
-       help:"تقييم موقف جديد من الحياة اليومية وتقديم بديل سلوكي سليم مع التعليل."},
-      {treat:"اقتراح حل واحد لمشكل في القسم أو المدرسة وكتابة خطوات تطبيقه في ثلاث نقاط.",
-       help:"اقتراح حلين لمشكل مدروس ومقارنة بينهما لاختيار الأنسب مع التعليل."}
-    ],
-    islamic: [
-      {treat:"نص أو وضعية قصيرة: يستخرج التلميذ المعنى العام بأسئلة موجّهة (من؟ ماذا؟ ما القيمة؟) ويظلّل الكلمات الدالة في النص.",
-       help:"وضعية جديدة: تلخيص المعنى في جملتين واستخراج القيمة أو الحكم منها دون أسئلة موجّهة."},
-      {treat:"ربط كل قيمة مدروسة بسلوك يومي في جدول: القيمة، مثال من حياتي، أثره على من حولي.",
-       help:"تحليل موقف من الحياة اليومية: تحديد القيمة الحاضرة أو الغائبة واقتراح السلوك الموافق لها."},
-      {treat:"ترتيب بطاقات خطوات الفريضة المدروسة (كالوضوء أو الصلاة) ثم أداؤها عمليا خطوة خطوة مع التصحيح الفوري.",
-       help:"أداء الفريضة كاملة باستقلالية مع ذكر شرط أو ركن عند كل مرحلة يسأل عنها المعلم."},
-      {treat:"سلوك معطى في قصة قصيرة: يقيّمه التلميذ بجملة بداية (أوافق/لا أوافق لأن...) ويقترح التصويب.",
-       help:"تقييم موقفين متعارضين واختيار السلوك الأقرب إلى قيم الدرس مع تعليل بمثال."}
-    ],
-    arabic_oral: [
-      {treat:"الإجابة عن أسئلة محددة الموضوع بجمل كاملة، مع بطاقات كلمات مساعدة يختار منها التلميذ ما يناسب جوابه.",
-       help:"تقديم عرض شفوي قصير حول موضوع مألوف دون بطاقات، مع احترام المطلوب وعدم الخروج عن الموضوع."},
-      {treat:"قراءة حوار قصير مقسّم إلى مقاطع مع علامات الوقف والتنغيم مظللة، وتكرار كل مقطع بعد نموذج المعلم.",
-       help:"أداء حوار أو نص قصير بتنغيم مناسب لنوع الجمل (استفهام، تعجب، خبر) وتسجيل الأداء والاستماع إليه للتصحيح الذاتي."},
-      {treat:"سرد أحداث قصيرة باستعمال أدوات ربط معطاة: أولا، ثم، بعد ذلك، أخيرا، مع صور مرتبة تسند السرد.",
-       help:"سرد قصة قصيرة دون صور مع توظيف ثلاث أدوات ربط على الأقل وترتيب منطقي للأحداث."},
-      {treat:"ترتيب بطاقات أفكار مبعثرة ثم تقديمها شفويا بالترتيب الصحيح مع تعليل موضع كل فكرة.",
-       help:"بناء عرض شفوي من ثلاث أفكار مترابطة حول موضوع واحد دون خروج أو تكرار."},
-      {treat:"توظيف خمس كلمات جديدة من معجم الدرس في جمل شفوية، مع بطاقة لكل كلمة فيها معناها أو رسمها.",
-       help:"إغناء عرض شفوي بتشبيه أو تعبير جميل من مكتسبات الفترة وتوظيف معجم الدرس باستقلالية."}
-    ],
-    arabic_reading: [
-      {treat:"قراءة فقرة قصيرة مقسّمة إلى مقاطع مع تظليل الكلمات الصعبة، قراءة صامتة أولا ثم جهرية مقطعا مقطعا مع احترام علامات الوقف.",
-       help:"قراءة نص جديد قراءة جهرية سليمة بسرعة مناسبة، ثم إعادة قراءة الجمل التي تعثر فيها وتصويبها بنفسه."},
-      {treat:"أسئلة فهم مباشر إجاباتها في النص: يظلّل التلميذ القرينة في النص قبل كتابة الجواب، ثم سؤال استنتاج واحد بمساعدة.",
-       help:"أسئلة فهم واستنتاج حول نص جديد مع تعليل كل جواب بقرينة من النص دون تظليل مسبق."},
-      {treat:"تلخيص فقرة في جملة واحدة بمساعدة كلمات مفتاحية معطاة، أو اقتراح عنوان بديل للنص مع التعليل.",
-       help:"تغيير نهاية القصة أو تلخيص النص كاملا في ثلاث جمل مع الحفاظ على الأحداث الأساسية."},
-      {treat:"إبداء رأي في شخصية أو حدث بجملة بداية: أعجبني... لأن...، مع قرينة واحدة من النص.",
-       help:"إبداء رأي معلّل بقرينتين من النص وربطه بموقف من الحياة اليومية."}
-    ],
-    arabic_writing: [
-      {treat:"كتابة فقرة قصيرة وفق سند واضح يحدد: لمن أكتب؟ ولماذا؟ مع قائمة عناصر يجب توظيفها يعلّمها التلميذ واحدا واحدا.",
-       help:"إنتاج كتابي جديد وفق سند دون قائمة عناصر، مع مراجعة ذاتية: هل أجبت عن المطلوب كاملا؟"},
-      {treat:"ترتيب فقرات مبعثرة (مقدمة، عرض، خاتمة) ثم إعادة كتابتها بأدوات ربط معطاة بين الفقرات.",
-       help:"كتابة نص من ثلاث فقرات مترابطة بأدوات ربط متنوعة دون نموذج ترتيب."},
-      {treat:"تحويل حوار قصير إلى سرد أو وصف إلى حوار، مع نموذج محلول لأول جملتين يكمل التلميذ على منواله.",
-       help:"إنتاج نص في نمط مطلوب (سرد، وصف، حوار) انطلاقا من سند جديد دون نموذج."},
-      {treat:"إغناء جمل بسيطة معطاة بصفة وتشبيه وكلمة من معجم الدرس، ثم توظيف جملتين غنيتين في فقرة من إنشائه.",
-       help:"كتابة فقرة يوظف فيها التلميذ تشبيها وتعبيرا جميلا ومعجم الفترة باستقلالية."},
-      {treat:"إعادة نسخ نص قصير بفقرات واضحة وعلامات ترقيم مظللة في النموذج، مع الانتباه إلى رسم الحروف والمسافات.",
-       help:"تقديم إنتاج كتابي كامل بخط واضح وفقرات وعلامات ترقيم سليمة، ومراجعته بقائمة تحقق قبل التسليم."}
-    ],
-    arabic_grammar: [
-      {treat:"جمل معطاة فيها الظاهرة اللغوية مظللة: يستخرجها التلميذ ويصنّفها في جدول ويذكر علامتها أو حكمها.",
-       help:"نص قصير جديد: استخراج الظاهرة وتصنيف أمثلتها وتعليل كل مثال دون تظليل."},
-      {treat:"إكمال جمل ناقصة بتوظيف الظاهرة، ثم إنشاء جملتين من عنده على المنوال نفسه مع التصحيح الفوري.",
-       help:"كتابة فقرة قصيرة يوظف فيها الظاهرة ثلاث مرات على الأقل، وتصحيح أخطاء في جمل جاهزة مع التعليل."}
-    ],
-    french_oral: [
-      {treat:"Répondre à des questions précises sur un thème connu, avec des cartes-mots d'aide pour construire des phrases complètes.",
-       help:"Présenter un court exposé oral sur un sujet familier, sans aide, en restant dans le thème demandé."},
-      {treat:"Lire un dialogue court découpé en répliques, répéter après le modèle en insistant sur les sons difficiles, puis le jouer à deux.",
-       help:"Dire un texte court avec une intonation adaptée (question, exclamation, affirmation) et s'enregistrer pour se corriger."},
-      {treat:"Raconter une suite d'images en utilisant les connecteurs donnés : d'abord, ensuite, après, enfin.",
-       help:"Raconter une courte histoire sans images, avec au moins trois connecteurs et un ordre logique des événements."},
-      {treat:"Ordonner des cartes-idées mélangées, puis les présenter oralement dans le bon ordre en justifiant chaque place.",
-       help:"Construire un exposé de trois idées liées sur un même thème, sans hors-sujet ni répétition."},
-      {treat:"Employer cinq mots nouveaux de la leçon dans des phrases orales, avec une carte d'aide pour chaque mot.",
-       help:"Enrichir un exposé oral par une comparaison ou une expression imagée et le vocabulaire de la période, en autonomie."},
-      {treat:"Parler une minute sur un sujet connu avec des débuts de phrases donnés, sans s'arrêter aux hésitations.",
-       help:"Parler deux minutes sur un sujet nouveau en enchaînant les idées sans longues pauses."}
-    ],
-    french_reading: [
-      {treat:"Lire un paragraphe découpé en morceaux, mots difficiles soulignés : lecture silencieuse d'abord, puis lecture oralisée morceau par morceau en respectant la ponctuation.",
-       help:"Lire un texte nouveau à voix haute avec fluidité, puis relire et corriger seul les phrases où il a trébuché."},
-      {treat:"Questions de compréhension directe : souligner dans le texte l'indice qui donne la réponse avant de l'écrire, puis une question d'inférence guidée.",
-       help:"Questions de compréhension et d'inférence sur un texte nouveau, chaque réponse justifiée par un indice du texte."},
-      {treat:"Expliquer cinq mots du texte à l'aide du contexte, avec des choix proposés pour chaque mot.",
-       help:"Deviner le sens de mots nouveaux dans un texte et les employer dans des phrases personnelles."},
-      {treat:"Justifier une réponse donnée en complétant : Je pense que... parce que dans le texte...",
-       help:"Justifier sa propre réponse par deux indices du texte, sans début de phrase donné."},
-      {treat:"Relire le même texte court trois fois en chronométrant chaque lecture et en notant les progrès.",
-       help:"Lire un texte nouveau avec fluidité et expression, en respectant les groupes de souffle."},
-      {treat:"Proposer un autre titre au texte ou imaginer la suite en deux phrases, avec des débuts de phrases d'aide.",
-       help:"Donner son avis sur le texte et le relier à une situation de la vie quotidienne, en le justifiant."}
-    ],
-    french_writing: [
-      {treat:"Écrire un court paragraphe selon une consigne claire (pour qui ? pourquoi ?), avec une liste d'éléments à employer qu'il coche un à un.",
-       help:"Produire un texte nouveau selon une consigne, sans liste d'aide, puis vérifier seul : ai-je répondu à tout ?"},
-      {treat:"Recopier un texte court en respectant la forme des lettres, les espaces et les lignes, modèle sous les yeux.",
-       help:"Présenter une production écrite complète, lisible et soignée, relue avant d'être rendue."},
-      {treat:"Compléter des phrases à trous sur la règle étudiée, puis écrire deux phrases personnelles sur le même modèle avec correction immédiate.",
-       help:"Écrire un paragraphe employant la règle étudiée au moins trois fois et corriger des phrases fautives en justifiant."},
-      {treat:"Dictée préparée de mots de la leçon, puis dictée de phrases courtes avec relecture guidée mot à mot.",
-       help:"Dictée d'un texte court nouveau, puis relecture autonome avec une grille de vérification (accords, accents, ponctuation)."},
-      {treat:"Ordonner des paragraphes mélangés (début, milieu, fin), puis les recopier en ajoutant les connecteurs donnés.",
-       help:"Écrire un texte de trois paragraphes liés par des connecteurs variés, sans modèle d'ordre."},
-      {treat:"Enrichir des phrases simples avec un adjectif et une comparaison, puis employer deux phrases enrichies dans un paragraphe personnel.",
-       help:"Écrire un paragraphe avec une comparaison, une expression imagée et le vocabulaire de la période, en autonomie."},
-      {treat:"Recopier sa production en paragraphes nets, ponctuation soulignée dans le modèle, en soignant la présentation.",
-       help:"Présenter une production complète : titre, paragraphes, ponctuation correcte et écriture soignée, vérifiée avant remise."}
-    ],
-    english: [
-      {treat:"Listen to a short text twice and tick the words heard, then read a short paragraph in chunks with difficult words underlined.",
-       help:"Read a new short text aloud and answer comprehension questions, pointing to the clue for each answer."},
-      {treat:"Complete gap-fill sentences on the studied rule, then write two personal sentences on the same model with immediate correction.",
-       help:"Write a short paragraph using the studied rule at least three times and correct faulty sentences, saying why."},
-      {treat:"Answer questions about a familiar topic with sentence starters, then write three sentences about it with a word bank.",
-       help:"Speak for one minute on a new topic and write a short paragraph about it without help."}
-    ],
-    technology: [
-      {treat:"قراءة كراس شروط بسيط وتظليل المطلوب والقيود، ثم اختيار الحل المناسب من حلين مقترحين مع التعليل.",
-       help:"اقتراح حل لمشكل تقني جديد وفق كراس شروط يقرؤه التلميذ بنفسه ويبرر اختياره."},
-      {treat:"تنفيذ خطوات إنجاز مرتبة ببطاقات مصورة، مع قياس دقيق قبل القص أو التركيب واحترام قواعد السلامة.",
-       help:"إنجاز منتج بسيط من مخطط دون بطاقات خطوات، مع قياسات دقيقة واستعمال سليم للأدوات."},
-      {treat:"توزيع مهام مشروع صغير على أفراد المجموعة في جدول، وتتبع إنجاز كل مهمة في وقتها.",
-       help:"قيادة مرحلة من مشروع جماعي: توزيع المهام، احترام الآجال، وتقديم حصيلة المرحلة."},
-      {treat:"مقارنة منتج منجز بمعايير جودة معطاة وتحديد تحسين واحد ثم تنفيذه.",
-       help:"تحسين منتج كامل وفق معايير الجودة وتقديمه مع شرح التحسينات المدخلة."}
-    ],
-    music: [
-      {treat:"إصغاء موجّه إلى مقطع قصير وتمييز مكوناته ببطاقات اختيار: الإيقاع، اللحن، الآلات، مع إعادة الإصغاء للتحقق.",
-       help:"إصغاء إلى مقطع جديد وتمييز مكوناته ووصفها دون بطاقات اختيار."},
-      {treat:"أداء نشيد مقسّم إلى مقاطع قصيرة مع إيقاع جماعي بالتصفيق، وتكرار كل مقطع حتى يستقيم اللحن.",
-       help:"أداء النشيد كاملا باستقلالية مع احترام اللحن والإيقاع والتعبير."}
-    ],
-    art: [
-      {treat:"تجريب تقنية واحدة (خط، لون، ملمس) في تمرين قصير موجّه قبل توظيفها في عمل كامل.",
-       help:"إنتاج عمل يوظف فيه التلميذ تقنيتين من تقنيات الفترة باستقلالية مع شرح اختياره."},
-      {treat:"إغناء رسم بسيط بعناصر معطاة (خلفية، ألوان متناسقة، تفاصيل) ومقارنة قبل الإغناء وبعده.",
-       help:"إنتاج عمل غني ومتوازن الألوان والتكوين حول موضوع جديد، وتقديمه مع تعليل اختياراته."}
-    ]
-  };
-  /* تمارين عامة عند غياب بنك خاص (مادة أخرى أو معيار حر) */
-  var EX_GENERIC = {
-    ar:{treat:"إعادة شرح المهارة بمثال محلول خطوة خطوة، ثم تمرين مشابه مباشرة مع مساعدة متناقصة وتصحيح فوري لكل خطأ.",
-        help:"تمارين متدرجة الصعوبة في المهارة نفسها ينجزها التلميذ باستقلالية، ثم يراجع عمله بقائمة تحقق قبل التسليم."},
-    fr:{treat:"Réexpliquer la compétence avec un exemple résolu pas à pas, puis un exercice semblable avec une aide qui diminue et une correction immédiate.",
-        help:"Exercices de difficulté croissante sur la même compétence, en autonomie, relus avec une grille de vérification avant remise."},
-    en:{treat:"Reteach the skill with a worked example step by step, then a similar exercise with fading help and immediate correction.",
-        help:"Graduated exercises on the same skill, done independently and checked with a checklist before handing in."}
-  };
-  /* أنشطة إثراء مقترحة لمجموعة الإثراء / التميز في ورقة عملها */
-  var EX_ENRICH = {
-    ar:["مشروع صغير جماعي يوظف مكتسبات الفترة ويُعرض على القسم.",
-        "تحدي فردي: وضعية مركبة أو بحث قصير يقدمه التلميذ ويعلّل اختياراته.",
-        "مساعدة زميل متعثر في شرح مهارة أتقنها، مع إعداد مثال من عنده."],
-    fr:["Petit projet de groupe employant les acquis de la période, présenté à la classe.",
-        "Défi individuel : situation composée ou courte recherche présentée et justifiée.",
-        "Aider un camarade en difficulté en lui expliquant une compétence maîtrisée, avec un exemple personnel."],
-    en:["A small group project using the period's learning, presented to the class.",
-        "An individual challenge: a compound task or short research, presented and justified.",
-        "Help a struggling classmate by explaining a mastered skill, with a personal example."]
-  };
-  function exerciseFor(ci){
-    var bank = EXERCISES[state.subjectKey];
-    if (bank && bank[ci] && LANG === langForSubject(state.subjectKey)) return bank[ci];
-    return EX_GENERIC[LANG] || EX_GENERIC.ar;
-  }
-  function renderExercises(results){
-    var L = leaves();
-    var anyEntered = results.some(function(res){ return res.any; });
-    /* أعضاء كل مجموعة بنفس قاعدة التصنيف في وثيقة الدعم والعلاج */
-    var groups = {treat:[], help:[], enrich:[]};
-    state.rows.forEach(function(r, ri){
-      var res = results[ri], name = r.name.trim();
-      if (!name || !res.any || res.minEntered === 0) return;
-      if (res.minFails >= 2) groups.treat.push({ri:ri, name:name});
-      else if (res.minFails === 1) groups.help.push({ri:ri, name:name});
-      else if (res.minCount > 0 && res.minEntered === res.minCount)
-        groups.enrich.push({ri:ri, name:name});
-    });
-    function membersHtml(kind, members){
-      return '<div class="ex-members">'
-        + '<div class="ex-members-head"><span class="ex-members-label">' + icon("users")
-        + esc(t("exMembers")) + ' <strong class="math">(' + members.length + ')</strong></span>'
-        + '<span class="ex-meta">' + esc(t("supportHead")(
-            $("f-class").value.trim() || "......", subjectLabel(), periodValue())) + '</span></div>'
-        + '<p>' + (members.length
-            ? esc(members.map(function(m){ return m.name; }).join(" – "))
-            : esc(t("grpNone"))) + '</p></div>';
-    }
-    function emptyHtml(iconName, msg, ok){
-      return '<div class="ex-empty' + (ok ? " ok" : "") + '">' + icon(iconName)
-        + '<p>' + esc(msg) + '</p></div>';
-    }
-    /* تعديل المعلم لنص التمرين يُحفظ في الجلسة ولا يُمحى عند إعادة
-       الحساب، وزر إعادة الاقتراح يرجع بنص هذه الصفحة إلى المقترح */
-    function bind(box){
-      Array.prototype.forEach.call(box.querySelectorAll(".ex-area"), function(ta){
-        ta.addEventListener("input", function(e){
-          var k = e.target.getAttribute("data-ex-key");
-          if (!state.exerciseNotes[k]) state.exerciseNotes[k] = {};
-          state.exerciseNotes[k][e.target.getAttribute("data-ex-kind")] = e.target.value;
-        });
-      });
-      Array.prototype.forEach.call(box.querySelectorAll("[data-ex-reset]"), function(btn){
-        btn.addEventListener("click", function(){
-          var k = btn.getAttribute("data-ex-reset");
-          if (state.exerciseNotes[k])
-            delete state.exerciseNotes[k][btn.getAttribute("data-ex-kind")];
-          updateComputed();
-        });
-      });
-    }
-    /* ورقة العمل: سطر الاسم واللقب والتاريخ في أعلى كل صفحة،
-       ومساحة كتابة مسطّرة أمام كل تمرين. عدد الأسطر يتناقص كلما
-       كثرت تمارين الصفحة حتى تبقى الصفحة في ورقة A4 واحدة */
-    function nameLineHtml(){
-      return '<div class="ws-name">'
-        + '<span class="ws-name-field"><span class="ws-name-label">' + icon("user")
-        + esc(t("exPupilName")) + '</span><span class="ws-line"></span></span>'
-        + '<span class="ws-name-field date"><span class="ws-name-label">' + icon("calendar")
-        + esc(t("exDate")) + '</span><span class="ws-line"></span></span></div>';
-    }
-    function linesFor(count){
-      return count <= 1 ? 10 : count === 2 ? 6 : count === 3 ? 4 : 2;
-    }
-    function writeHtml(lines){
-      return '<div class="ws-write"><span class="ws-write-label">' + icon("pencil")
-        + esc(t("exWriteSpace")) + '</span>'
-        + '<div class="ws-lines l' + lines + '" aria-hidden="true"></div></div>';
-    }
-    /* إن لم يبق تمرين للصفحة الثانية (تمرين واحد فقط أو لا تمارين
-       بعد) تبقى الصفحة الثانية مساحة كتابة إضافية بترويستها */
-    function extraWritingHtml(){
-      return '<div class="ws-extra"><h3>' + icon("pencil")
-        + esc(t("exExtraWriting")) + '</h3>'
-        + '<div class="ws-lines l14" aria-hidden="true"></div></div>';
-    }
-    /* توزيع تمارين المجموعة على صفحتي ورقة عملها: النصف الأول
-       (الأكثر تعثرا) في الصفحة الأولى وبقيتها في الصفحة الثانية */
-    function splitPages(items){
-      var cut = Math.ceil(items.length / 2);
-      return [items.slice(0, cut), items.slice(cut)];
-    }
-    /* ورقتا عمل مجموعة العلاج ومجموعة الدعم: لكل معيار تعثر فيه
-       تلاميذ المجموعة نفسها تمرينها الخاص بها وحده، موزعة على
-       الصفحتين مع مساحة كتابة أمام كل تمرين */
-    function renderKind(kind){
-      var box1 = $("exercises-" + kind + "-1-box");
-      var box2 = $("exercises-" + kind + "-2-box");
-      if (!box1 || !box2) return;
-      var members = groups[kind];
-      var head = membersHtml(kind, members) + nameLineHtml();
-      function emptyPages(iconName, msg, ok){
-        box1.innerHTML = head + emptyHtml(iconName, msg, ok);
-        box2.innerHTML = nameLineHtml() + extraWritingHtml();
-      }
-      if (!anyEntered){
-        emptyPages("lightbulb", t("exEmptyNoData"));
-        return;
-      }
-      if (!members.length){
-        emptyPages(kind === "treat" ? "life-buoy" : "sprout",
-          t("exEmptyGroup")(t(kind === "treat" ? "grpTreat" : "grpHelp")));
-        return;
-      }
-      var memberName = {};
-      members.forEach(function(m){ memberName[m.ri] = m.name; });
-      var perCrit = state.criteria.map(function(c, ci){
-        var entered = {}, concerned = [];
-        L.forEach(function(lf, li){
-          if (lf.ci !== ci) return;
-          state.rows.forEach(function(r, ri){
-            if (memberName[ri] == null) return;
-            var v = results[ri].vals[li];
-            if (typeof v !== "number") return;
-            entered[ri] = true;
-            if (v < lf.max * 2 / 3 - 1e-9 && concerned.indexOf(memberName[ri]) === -1)
-              concerned.push(memberName[ri]);
-          });
-        });
-        return {ci:ci, type:c.type, entered:Object.keys(entered).length, concerned:concerned};
-      }).filter(function(x){ return x.concerned.length > 0; });
-      if (!perCrit.length){
-        emptyPages("check-circle", t("exNoStumbleGroup"), true);
-        return;
-      }
-      /* معايير الحد الأدنى أولا، ثم من الأكثر تعثرا إلى الأقل */
-      perCrit.sort(function(a, b){
-        if (a.type !== b.type) return a.type === "min" ? -1 : 1;
-        return b.concerned.length - a.concerned.length || a.ci - b.ci;
-      });
-      function cardHtml(x, lines){
-        var c = state.criteria[x.ci];
-        var key = state.subjectKey + ":" + x.ci + ":" + (c.name || "");
-        var bank = exerciseFor(x.ci);
-        var notes = state.exerciseNotes[key] || {};
-        var ratio = x.entered ? x.concerned.length / x.entered : 0;
-        var barCls = ratio >= 0.5 ? "" : (ratio >= 0.25 ? " mid" : " low");
-        return '<div class="ex-card">'
-          + '<div class="ex-card-head">'
-          + '<span class="ex-tag">' + icon(x.type === "dist" ? "star" : "target")
-          + critTag(x.ci + 1) + '</span>'
-          + '<span class="ex-type">' + esc(x.type === "dist" ? t("typeDist") : t("typeMin")) + '</span>'
-          + '<span class="ex-count">' + esc(t("exConcerned")(
-              x.concerned.length, x.entered, pct(Math.round(ratio * 100)))) + '</span>'
-          + '</div>'
-          + '<div class="ex-bar' + barCls + '"><i style="width:' + Math.round(ratio * 100) + '%"></i></div>'
-          + '<p class="ex-names">' + icon("users") + '<span>' + esc(x.concerned.join(" – ")) + '</span></p>'
-          + '<div class="ex-one"><label>' + icon(kind === "treat" ? "life-buoy" : "sprout")
-          + esc(t(kind === "treat" ? "exTreat" : "exHelp")) + '</label>'
-          + '<textarea class="ex-area" data-ex-key="' + esc(key) + '" data-ex-kind="' + kind + '">'
-          + esc(notes[kind] != null ? notes[kind] : bank[kind]) + '</textarea></div>'
-          + writeHtml(lines)
-          + '<div class="ex-card-foot"><button type="button" class="ghost ex-reset" data-ex-reset="'
-          + esc(key) + '" data-ex-kind="' + kind + '">'
-          + icon("rotate-ccw") + esc(t("exReset")) + '</button></div>'
-          + '</div>';
-      }
-      var pages = splitPages(perCrit);
-      box1.innerHTML = head
-        + '<p class="ex-desc">' + esc(t("exIntro")(perCrit.length)) + '</p>'
-        + '<div class="ex-grid">'
-        + pages[0].map(function(x){ return cardHtml(x, linesFor(pages[0].length)); }).join("")
-        + '</div>';
-      box2.innerHTML = nameLineHtml() + (pages[1].length
-        ? '<div class="ex-grid">'
-          + pages[1].map(function(x){ return cardHtml(x, linesFor(pages[1].length)); }).join("")
-          + '</div>'
-        : extraWritingHtml());
-      bind(box1);
-      bind(box2);
-    }
-    /* ورقة عمل مجموعة الإثراء / التميز: أنشطة إثراء خاصة بها
-       موزعة على صفحتيها مع مساحة كتابة أمام كل نشاط */
-    function renderEnrich(){
-      var box1 = $("exercises-enrich-1-box");
-      var box2 = $("exercises-enrich-2-box");
-      if (!box1 || !box2) return;
-      var members = groups.enrich;
-      var head = membersHtml("enrich", members) + nameLineHtml();
-      function emptyPages(iconName, msg, ok){
-        box1.innerHTML = head + emptyHtml(iconName, msg, ok);
-        box2.innerHTML = nameLineHtml() + extraWritingHtml();
-      }
-      if (!anyEntered){
-        emptyPages("lightbulb", t("exEmptyNoData"));
-        return;
-      }
-      if (!members.length){
-        emptyPages("trophy", t("exEmptyGroup")(t("grpEnrich")));
-        return;
-      }
-      function cardHtml(item, lines){
-        var key = state.subjectKey + ":enrich:" + item.i;
-        var notes = state.exerciseNotes[key] || {};
-        return '<div class="ex-card">'
-          + '<div class="ex-card-head"><span class="ex-tag">' + icon("trophy") + (item.i + 1) + '</span></div>'
-          + '<div class="ex-one"><label>' + icon("lightbulb") + esc(t("exEnrichLabel")) + '</label>'
-          + '<textarea class="ex-area" data-ex-key="' + esc(key) + '" data-ex-kind="enrich">'
-          + esc(notes.enrich != null ? notes.enrich : item.activity) + '</textarea></div>'
-          + writeHtml(lines)
-          + '<div class="ex-card-foot"><button type="button" class="ghost ex-reset" data-ex-reset="'
-          + esc(key) + '" data-ex-kind="enrich">'
-          + icon("rotate-ccw") + esc(t("exReset")) + '</button></div>'
-          + '</div>';
-      }
-      var items = (EX_ENRICH[LANG] || EX_ENRICH.ar).map(function(activity, i){
-        return {activity:activity, i:i};
-      });
-      var pages = splitPages(items);
-      box1.innerHTML = head + '<div class="ex-grid">'
-        + pages[0].map(function(item){ return cardHtml(item, linesFor(pages[0].length)); }).join("")
-        + '</div>';
-      box2.innerHTML = nameLineHtml() + (pages[1].length
-        ? '<div class="ex-grid">'
-          + pages[1].map(function(item){ return cardHtml(item, linesFor(pages[1].length)); }).join("")
-          + '</div>'
-        : extraWritingHtml());
-      bind(box1);
-      bind(box2);
-    }
-    renderKind("treat");
-    renderKind("help");
-    renderEnrich();
-  }
-
   /* ---------- print sheets ---------- */
   /* ضبط معايير المادة لا يُطبع، فلا ورقة طباعة له */
-  /* أوراق الطباعة: الجدول والقائمة والتعيين والوثيقة، ثم صفحات
-     أوراق العمل الست (صفحتان لكل مجموعة) */
-  var SHEETS = ["sec-table", "sec-chart", "sec-names", "sec-errors", "sec-support",
-    "sec-ex-treat-1", "sec-ex-treat-2", "sec-ex-help-1", "sec-ex-help-2",
-    "sec-ex-enrich-1", "sec-ex-enrich-2"];
+  /* أوراق الطباعة: الجدول والرسم البياني والقائمة والتعيين ووثيقة الدعم والعلاج */
+  var SHEETS = ["sec-table", "sec-chart", "sec-names", "sec-errors", "sec-support"];
   /* معيّنات الإطار الزخرفي: في الزوايا الأربع ومنتصف الحافتين
      العليا والسفلى. الإطار نفسه مخفي على الشاشة ولا يظهر إلا
      في الطباعة (انظر .print-frame في تنسيق الطباعة)، وفي ملف
@@ -3783,12 +3240,13 @@
       var head = document.createElement("div");
       head.className = "print-head";
       head.setAttribute("data-sheet", id);
-      /* الترويسة ولا شيء غيرها: اسم المعلم يمينا، عنوان الورقة في
-         الوسط، اسم المدرسة يسارا (الغلاف مستثنى، فلا ترويسة له) */
+      /* الترويسة: اسم المعلم يمينا، عنوان الورقة في
+         الوسط، اسم المدرسة يسارا وتحتها سطر الفترة أو الوحدة
+         المختارة (الغلاف مستثنى، فلا ترويسة له) */
       head.innerHTML =
         '<div class="ph-side ph-right"><div class="ph-main ph-teacher"></div></div>'
         + '<div class="ph-center"><div class="ph-title">'+sheetTitle(id)+'</div></div>'
-        + '<div class="ph-side ph-left"><div class="ph-main ph-school"></div></div>';
+        + '<div class="ph-side ph-left"><div class="ph-main ph-school"></div><div class="ph-period"></div></div>';
       sec.insertBefore(head, sec.firstChild);
       var foot = document.createElement("div");
       foot.className = "print-foot";
@@ -3830,6 +3288,7 @@
     var vals = {
       "ph-school": schoolFullName(),
       "ph-teacher": $("f-teacher").value.trim(),
+      "ph-period": periodWordText() + " " + periodValue(),
       "pf-class": t("classPrefix") + ($("f-class").value.trim() || "......")
     };
     Object.keys(vals).forEach(function(cls){
@@ -3871,13 +3330,7 @@
   }
   function sheetTitle(target){
     var titles = {"sec-table":"sec2Title", "sec-chart":"chartTitle", "sec-names":"sec3Title",
-                  "sec-errors":"sec4Title", "sec-support":"sec5Title",
-                  "sec-ex-treat":"exTreatTitle", "sec-ex-help":"exHelpTitle",
-                  "sec-ex-enrich":"exEnrichTitle"};
-    /* عنوان صفحة ورقة العمل في وسط ترويستها: عنوان المجموعة
-       ورقم الصفحة من صفحتيها */
-    var m = /^(sec-ex-(?:treat|help|enrich))-([12])$/.exec(target || "");
-    if (m) return t(titles[m[1]]) + " " + t(m[2] === "1" ? "exPage1Of2" : "exPage2Of2");
+                  "sec-errors":"sec4Title", "sec-support":"sec5Title"};
     return titles[target] ? t(titles[target]) : t("title");
   }
   function cloneElementForPrint(el){
@@ -3944,7 +3397,7 @@
     ].join("\n");
     var title = sheetTitle(target) + " — " + subjectLabel()
       + ($("f-class").value.trim() ? " — " + $("f-class").value.trim() : "")
-      + " — " + t("periodWord") + " " + periodValue();
+      + " — " + periodWordText() + " " + periodValue();
     return "<!doctype html>\n<html lang=\"" + LANG + "\" dir=\"" + (LANG === "ar" ? "rtl" : "ltr") + "\">\n<head>\n"
       + "<meta charset=\"utf-8\" />\n"
       + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
@@ -4140,7 +3593,7 @@
       var blob = new Blob([html], {type:"text/html;charset=utf-8"});
       var name = t("printFilePrefix") + sheetTitle(target) + " - " + subjectLabel()
         + ($("f-class").value.trim() ? " - " + $("f-class").value.trim() : "")
-        + " - " + t("periodWord") + " " + periodValue();
+        + " - " + periodWordText() + " " + periodValue();
       showDownloadLink(blob, name.replace(/[\\/:*?"<>|]/g, "-") + ".html", t("downloadPrintFile"), false);
     } catch (err) {
       $("print-bar-status").textContent = t("fileFailed");
@@ -4153,7 +3606,7 @@
   function pdfFileName(target){
     var name = sheetTitle(target) + " - " + subjectLabel()
       + ($("f-class").value.trim() ? " - " + $("f-class").value.trim() : "")
-      + " - " + t("periodWord") + " " + periodValue();
+      + " - " + periodWordText() + " " + periodValue();
     return name.replace(/[\\/:*?"<>|]/g, "-") + ".pdf";
   }
   /* الإطار الزخرفي في ملف PDF: يُرسم بخطوط حادة فوق كل صفحة
@@ -4301,10 +3754,9 @@
             + " " + (pageIndex + 1) + "/" + pages.length;
           return capturePage(p.page).then(function(canvas){
             var imgH = canvas.height * contentW / canvas.width;
-            /* الجدول المحوصل وكل صفحة ورقة عمل في صفحة A4 واحدة
-               بالضبط (تُصغَّر قليلا عند الحاجة) حتى تبقى أوراق
-               العمل ست صفحات بترويسة لكل صفحة */
-            if (p.id === "sec-table" || p.id.indexOf("sec-ex-") === 0 || imgH <= contentH){
+            /* الجدول المحوصل في صفحة A4 واحدة بالضبط
+               (يُصغَّر قليلا عند الحاجة) */
+            if (p.id === "sec-table" || imgH <= contentH){
               if (!first) pdf.addPage();
               first = false;
               var w = contentW, h = imgH;
@@ -4362,6 +3814,7 @@
 
   /* ---------- header / bars ---------- */
   function renderBars(){
+    renderPeriodChoice();
     $("subject-ico").innerHTML = icon(subjectIcon(state.subjectKey));
     $("bar-subject").innerHTML = icon(subjectIcon(state.subjectKey)) + '<span>' + esc(t("barSubject")(subjectLabel())) + '</span>';
     var cls = $("f-class").value.trim();
@@ -4442,6 +3895,34 @@
       if (e.key === "Escape" && !coverNoteEl.hidden) hideCoverNote();
     });
   }
+  /* نافذة النصائح والإرشادات: تنزلق من الجانب المقابل لنافذة
+     الغلاف، تُفتح بزرها في شريط الضبط وتُغلق بزر الإغلاق أو
+     بمفتاح Escape؛ للشاشة فقط ولا تظهر في الطباعة أو PDF */
+  var tipsPanelEl = $("tips-panel");
+  function showTipsPanel(){
+    if (!tipsPanelEl) return;
+    tipsPanelEl.hidden = false;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ tipsPanelEl.classList.add("show"); });
+    });
+  }
+  function hideTipsPanel(){
+    if (!tipsPanelEl) return;
+    tipsPanelEl.classList.remove("show");
+    tipsPanelEl.hidden = true;
+  }
+  function toggleTipsPanel(){
+    if (!tipsPanelEl) return;
+    if (tipsPanelEl.hidden || !tipsPanelEl.classList.contains("show")) showTipsPanel();
+    else hideTipsPanel();
+  }
+  if (tipsPanelEl){
+    $("btn-tips").addEventListener("click", toggleTipsPanel);
+    $("tips-panel-close").addEventListener("click", hideTipsPanel);
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && !tipsPanelEl.hidden) hideTipsPanel();
+    });
+  }
   /* اختيار لغة الدفتر منذ البداية: الأزرار الثلاثية في أول
      الصفحة وقائمة اللغة في شريط الضبط، وكلاهما يحوّل الدفتر
      بأكمله إلى اللغة المختارة وتبقى ثابتة مع تغيير المادة */
@@ -4466,6 +3947,14 @@
   ["f-class","f-school","f-inspection","f-teacher","f-year1","f-year2","f-period"].forEach(function(id){
     $(id).addEventListener("input", function(){ renderBars(); updateComputed(); });
     $(id).addEventListener("change", function(){ renderBars(); updateComputed(); });
+  });
+  /* منتقي نوع الفترة في الغلاف: النقر على «فترة» أو «وحدة»
+     يبدّل الكلمة في الشريط والترويسة وأسماء الملفات */
+  Array.prototype.forEach.call(document.querySelectorAll(".pk-btn"), function(btn){
+    btn.addEventListener("click", function(){
+      periodKind = btn.getAttribute("data-kind");
+      renderAll();
+    });
   });
   $("btn-add-crit").addEventListener("click", function(){
     state.criteria.push({name:"", max:5, type:"min", subs:[]});
@@ -4537,7 +4026,7 @@
     /* نفس حجب التنزيل داخل الإطار: يُنزَّل بتنقّل الصفحة الكاملة */
     if (inFrame) a.setAttribute("target", "_top");
     var cls = $("f-class").value.trim();
-    a.download = t("csvFilePrefix") + subjectLabel() + (cls ? " - " + cls : "") + " - " + t("periodWord") + " " + periodValue() + ".csv";
+    a.download = t("csvFilePrefix") + subjectLabel() + (cls ? " - " + cls : "") + " - " + periodWordText() + " " + periodValue() + ".csv";
     document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
   });
