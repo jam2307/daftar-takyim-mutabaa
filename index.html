@@ -860,8 +860,10 @@
   .tips-panel-ico{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);border:1.5px solid #e9c766}
   .tips-panel-ico .ico{width:21px;height:21px;color:#ffd94d}
   .tips-panel-title{margin:0;flex:1;min-width:0;font-family:"Cairo","Tajawal",sans-serif;font-size:1.08rem;font-weight:900;color:#fff}
-  .tips-panel-close{flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-  .tips-panel-close:hover{background:rgba(255,255,255,.14);border-color:#e9c766}
+  /* زر إغلاق نافذة النصائح: دائرة حمراء بارزة بعلامة × بيضاء كبيرة ليراها المعلم فورا (طلب 2026-12-17) */
+  .tips-panel-close{flex:none;width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;background:#e5382a;border:2px solid #fff;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.4);transition:background .2s ease,transform .2s ease}
+  .tips-panel-close .ico{width:24px;height:24px}
+  .tips-panel-close:hover{background:#b71c1c;transform:scale(1.12)}
   .tips-panel-close:focus-visible{outline:3px solid #ffd94d;outline-offset:2px}
   .tips-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:13px}
   .tips-list li{display:flex;gap:10px;align-items:flex-start}
@@ -986,6 +988,9 @@
     <li><span class="ico-slot" data-icon="chart"></span><div><h3 data-i18n="tips5Title">الرسم البياني</h3><p data-i18n="tips5Body">بعد إدخال الدرجات يظهر رسم بياني بعد الجدول: متوسط التملك لكل معيار، وتوزيع التلاميذ على مستويات التملك الخمسة.</p></div></li>
     <li><span class="ico-slot" data-icon="users"></span><div><h3 data-i18n="tips6Title">تغيير أسماء الغلاف</h3><p data-i18n="tips6Body">اسم المدرسة واسم المربي والقسم في الغلاف ليست ثابتة: انقر على الاسم نفسه في الغلاف واكتب الاسم الجديد مباشرة.</p></div></li>
     <li><span class="ico-slot" data-icon="heart"></span><div><h3 data-i18n="tips7Title">مجموعات الدعم والعلاج</h3><p data-i18n="tips7Body">تُصنَّف المجموعات تلقائيا: العلاج لمن لم يبلغ عتبة التملك في معيارين فأكثر من معايير الحد الأدنى، والدعم لمن لم يبلغها في معيار واحد، والإثراء لمن حقق التملك في جميع معايير الحد الأدنى.</p></div></li>
+    <li><span class="ico-slot" data-icon="search"></span><div><h3 data-i18n="tips8Title">تعيين الأخطاء وتأويلها</h3><p data-i18n="tips8Body">بعد إدخال الدرجات، مرّ إلى جدول تعيين الأخطاء واختر تأويلا مقترحا أو أكثر لكل معيار تعثر فيه التلاميذ، أو اكتب تأويلك الخاص.</p></div></li>
+    <li><span class="ico-slot" data-icon="calculator"></span><div><h3 data-i18n="tips9Title">أعداد المعايير</h3><p data-i18n="tips9Body">أعداد المعايير عادة: 1.5، 3، 4.5، 6، 7.5، 9... ولا يُسند عدد مثل 3.5. ومن يعتمد 0.25 عن كل فرصة يسند 0.75، 1.5، 2.25...</p></div></li>
+    <li><span class="ico-slot" data-icon="trophy"></span><div><h3 data-i18n="tips10Title">عدد معيار التميز</h3><p data-i18n="tips10Body">العدد المسند لمعيار التميز يمثل ربع العدد الجملي: فإذا كان المجموع 16 فالتميز 4، وإذا كان 20 فالتميز 5.</p></div></li>
   </ul>
 </aside>
 
@@ -1373,7 +1378,7 @@
       tips6Title:"تغيير أسماء الغلاف",
       tips6Body:"اسم المدرسة واسم المربي والقسم في الغلاف ليست ثابتة: انقر على الاسم نفسه في الغلاف واكتب الاسم الجديد مباشرة.",
       tips7Title:"مجموعات الدعم والعلاج",
-      tips7Body:"تُصنَّف المجموعات تلقائيا: العلاج لمن لم يبلغ عتبة التملك في معيارين فأكثر من معايير الحد الأدنى، والدعم لمن لم يبلغها في معيار واحد، والإثراء لمن حقق التملك في جميع معايير الحد الأدنى.",
+      tips7Body:"تُصنَّف المجموعات تلقائيا: العلاج لمن لم يبلغ عتبة التملك في معيارين فأكثر من معايير الحد الأدنى، والدعم لمن لم يبلغها في معيار واحد، والإثراء لمن حقق التملك في جميع معايير الحد الأدنى.", tips8Title:"تعيين الأخطاء وتأويلها", tips8Body:"بعد إدخال الدرجات، مرّ إلى جدول تعيين الأخطاء واختر تأويلا مقترحا أو أكثر لكل معيار تعثر فيه التلاميذ، أو اكتب تأويلك الخاص.", tips9Title:"أعداد المعايير", tips9Body:"أعداد المعايير عادة: 1.5، 3، 4.5، 6، 7.5، 9... ولا يُسند عدد مثل 3.5. ومن يعتمد 0.25 عن كل فرصة يسند 0.75، 1.5، 2.25...", tips10Title:"عدد معيار التميز", tips10Body:"العدد المسند لمعيار التميز يمثل ربع العدد الجملي: فإذا كان المجموع 16 فالتميز 4، وإذا كان 20 فالتميز 5.",
       languageHint:"اختر لغة الدفتر منذ البداية، فيتغيّر الدفتر بأكمله: الغلاف والجداول وتعيين الأخطاء والدعم والعلاج والطباعة وملف PDF.",
       subjectLabel:"المادة", periodLabelPeriod:"رقم الفترة", periodLabelUnit:"رقم الوحدة", periodKindAria:"اختر: فترة أو وحدة", periodPlaceholder:"اكتب الرقم هنا",
       downloadNotebookPdf:"تنزيل الدفتر PDF",
@@ -1498,7 +1503,7 @@
       tips6Title:"Changer les noms de la couverture",
       tips6Body:"Le nom de l'école, le nom de l'enseignant et la classe sur la couverture ne sont pas fixes : cliquez sur le nom lui-même et écrivez le nouveau nom directement.",
       tips7Title:"Groupes de soutien et de remédiation",
-      tips7Body:"Les groupes sont classés automatiquement : remédiation pour celui qui n'a pas atteint le seuil de maîtrise dans deux critères minimaux ou plus, soutien dans un seul critère, enrichissement pour celui qui a atteint la maîtrise dans tous les critères minimaux.",
+      tips7Body:"Les groupes sont classés automatiquement : remédiation pour celui qui n'a pas atteint le seuil de maîtrise dans deux critères minimaux ou plus, soutien dans un seul critère, enrichissement pour celui qui a atteint la maîtrise dans tous les critères minimaux.", tips8Title:"Repérer les erreurs et les interpréter", tips8Body:"Après la saisie des notes, passez au tableau de repérage des erreurs et choisissez une interprétation proposée ou plus pour chaque critère où les élèves ont des difficultés, ou écrivez votre propre interprétation.", tips9Title:"Les notes des critères", tips9Body:"La note de chaque critère est en général 1,5 ou 3 ou 4,5 ou 6 ou 7,5 ou 9... On ne peut pas attribuer un nombre comme 3,5. Celui qui compte 0,25 par occasion attribue 0,75 ou 1,5 ou 2,25...", tips10Title:"La note d'excellence", tips10Body:"La note du critère d'excellence représente le quart du total : si le total est 16, l'excellence vaut 4 ; si le total est 20, elle vaut 5.",
       languageHint:"Choisissez la langue du cahier dès le début : tout le cahier change — couverture, tableaux, identification des erreurs, soutien et remédiation, impression et fichier PDF.",
       subjectLabel:"Matière", periodLabelPeriod:"Numéro de la période", periodLabelUnit:"Numéro de l'unité", periodKindAria:"Choisir : période ou unité", periodPlaceholder:"Écrivez le numéro ici",
       downloadNotebookPdf:"Télécharger le cahier en PDF",
@@ -1628,7 +1633,7 @@
       tips6Title:"Changing the cover names",
       tips6Body:"The school name, the teacher's name and the class on the cover are not fixed: click the name itself on the cover and type the new name directly.",
       tips7Title:"Support and remediation groups",
-      tips7Body:"Groups are classified automatically: remediation for a pupil who has not reached the mastery threshold in two or more minimum criteria, support in one criterion, enrichment for a pupil who has reached mastery in all minimum criteria.",
+      tips7Body:"Groups are classified automatically: remediation for a pupil who has not reached the mastery threshold in two or more minimum criteria, support in one criterion, enrichment for a pupil who has reached mastery in all minimum criteria.", tips8Title:"Locating errors and interpreting them", tips8Body:"After entering scores, go to the error-location table and choose one or more suggested interpretations for each criterion where pupils struggled, or write your own interpretation.", tips9Title:"Criterion marks", tips9Body:"The mark for each criterion is usually 1.5 or 3 or 4.5 or 6 or 7.5 or 9... You cannot assign a number like 3.5. If you count 0.25 per opportunity, assign 0.75 or 1.5 or 2.25...", tips10Title:"The excellence mark", tips10Body:"The mark for the excellence criterion is a quarter of the total: if the total is 16, excellence is 4; if it is 20, excellence is 5.",
       languageHint:"Choose the notebook language from the start and the whole notebook changes: cover, tables, error identification, support and remediation, printing and the PDF file.",
       subjectLabel:"Subject", periodLabelPeriod:"Period number", periodLabelUnit:"Unit number", periodKindAria:"Choose: period or unit", periodPlaceholder:"Type the number here",
       downloadNotebookPdf:"Download notebook PDF",
